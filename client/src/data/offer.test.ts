@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { pricing } from './pricing.ts';
 import { LIVE_BUILD_BOOKING_URL, PARENT_BRAND_LINE } from './site.ts';
 
@@ -42,6 +43,27 @@ const tests: Array<[string, () => void]> = [
     );
     assert(blog.includes("slug: 'missing-half-of-ai-seo-automation'"), 'missing half post missing');
     assert(blog.includes('/live-build'), 'missing half post does not point at the live build');
+  }],
+  ['retired product name is gone from the live site', () => {
+    const root = new URL('../../..', import.meta.url);
+    const hits: string[] = [];
+    function walk(dir: string) {
+      for (const entry of readdirSync(dir)) {
+        const path = join(dir, entry);
+        if (statSync(path).isDirectory()) {
+          if (entry === 'node_modules' || entry === 'dist' || entry === 'dist-ssr') continue;
+          walk(path);
+          continue;
+        }
+        if (!/\.(tsx?|html|txt|md|json)$/.test(entry)) continue;
+        if (entry === 'offer.test.ts') continue;
+        const text = readFileSync(path, 'utf8');
+        if (/visibility\s*fix/i.test(text)) hits.push(path);
+      }
+    }
+    walk(new URL('./', root).pathname + 'client');
+    const allowed = hits.filter((path) => !path.includes('goldsberry-orthodontics-ai-actions'));
+    assert(allowed.length === 0, `retired name still in:\n${allowed.join('\n')}`);
   }],
   ['llms.txt lists the new offer and the parent line only', () => {
     assert(llms.includes(PARENT_BRAND_LINE), 'parent line missing');

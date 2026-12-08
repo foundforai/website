@@ -129,7 +129,7 @@ export default function MediaEpisodeSmallLake() {
                 About This Episode
               </h2>
               <p className="text-muted-foreground" data-testid="text-about-episode-body">
-                Dustin Crump, Founder of Found For AI, joined the Small Lake City Podcast to talk about why businesses are invisible to AI assistants — and what to do about it. The conversation covers how AI search is replacing Google for everyday queries, what the AI visibility layer actually is and why it matters, real results from local Salt Lake businesses after implementing AI visibility fixes, the future of AI agents and why your business needs to be visible to them now.
+                Dustin Crump, Founder of Found For AI, joined the Small Lake City Podcast to talk about why businesses are invisible to AI assistants and what to do about it. The conversation covers how AI search is replacing Google for everyday queries, what the AI visibility layer actually is and why it matters, real results from local Salt Lake businesses after the visibility work, the future of AI agents, and why your business needs to be visible to them now.
               </p>
             </CardContent>
           </Card>
