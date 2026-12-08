@@ -1,12 +1,10 @@
-import { useState } from 'react';
 import { Link } from 'wouter';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
 import PageLayout from '@/components/PageLayout';
-import { trackEvent } from '@/lib/analytics';
 import { breadcrumbList } from '@/lib/breadcrumb';
-import { submitLead } from '@/lib/leads';
 import { faqPageSchema } from '@/lib/revamp-schema';
 import { pricing } from '@/data/pricing';
-import { LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import { LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const PAGE = 'https://foundforai.com/live-build';
 
@@ -102,55 +100,6 @@ const schemas = [
 ];
 
 export default function LiveBuild() {
-  const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
-  const [error, setError] = useState('');
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    website: '',
-    task: '',
-    tools: '',
-    consent: false,
-    gotcha: '',
-  });
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError('');
-    if (!form.consent) {
-      setError('Please agree that we can email you about this request.');
-      return;
-    }
-    if (form.gotcha) return;
-    setLoading(true);
-    try {
-      const ok = await submitLead({
-        name: form.name,
-        email: form.email,
-        website: form.website,
-        task: form.task,
-        tools: form.tools,
-        consent: 'Yes',
-        _gotcha: form.gotcha,
-        _subject: `Live build request: ${form.website || form.email}`,
-      });
-      if (!ok) {
-        setError('Submission failed. Please email info@foundforai.com directly.');
-        return;
-      }
-      trackEvent('contact_form_submit', {
-        form_location: '/live-build',
-        form_name: 'live_build_request',
-      });
-      setDone(true);
-    } catch {
-      setError('Submission failed. Please email info@foundforai.com.');
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <PageLayout
       title="Free live build for your business | Found For AI"
@@ -167,9 +116,9 @@ export default function LiveBuild() {
               A free 30-minute call for Utah business owners. You pick one thing you do by hand every week. We build the AI version of it together while you watch, and you keep it.
             </p>
             <div className="revamp-ctas">
-              <a href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
+              <BookLiveBuildLink className="revamp-btn">
                 {LIVE_BUILD_CTA_LABEL}
-              </a>
+              </BookLiveBuildLink>
               <Link href="/audit" className="revamp-btn ghost">
                 Get my free audit
               </Link>
@@ -247,91 +196,17 @@ export default function LiveBuild() {
         </section>
 
         <section className="revamp-section alt" id="book">
-          <div className="revamp-wrap revamp-hero-grid">
-            <div>
-              <h2>Book your free live build</h2>
-              <p className="revamp-lead">
-                Tell us the one task. We reply by email within one business day and send you times.
-              </p>
-            </div>
-            {done ? (
-              <div className="revamp-form" data-testid="live-build-success">
-                <h2>Request received</h2>
-                <p className="revamp-muted" style={{ marginTop: 12 }}>
-                  We'll reply by email within one business day and send you times.
-                </p>
-              </div>
-            ) : (
-              <form className="revamp-form" onSubmit={handleSubmit} data-testid="form-live-build">
-                <h2>Send a request</h2>
-                <label htmlFor="live-name">Name</label>
-                <input
-                  id="live-name"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
-                <label htmlFor="live-email">Email</label>
-                <input
-                  id="live-email"
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                />
-                <label htmlFor="live-website">Business website</label>
-                <input
-                  id="live-website"
-                  type="url"
-                  required
-                  placeholder="https://yourbusiness.com"
-                  value={form.website}
-                  onChange={(e) => setForm({ ...form, website: e.target.value })}
-                />
-                <label htmlFor="live-task">The one task</label>
-                <textarea
-                  id="live-task"
-                  required
-                  rows={4}
-                  placeholder="The thing one person on your team still does by hand"
-                  value={form.task}
-                  onChange={(e) => setForm({ ...form, task: e.target.value })}
-                />
-                <label htmlFor="live-tools">Tools you use for it</label>
-                <input
-                  id="live-tools"
-                  required
-                  placeholder="Gmail, a spreadsheet, a booking tool"
-                  value={form.tools}
-                  onChange={(e) => setForm({ ...form, tools: e.target.value })}
-                />
-                <label className="revamp-check">
-                  <input
-                    type="checkbox"
-                    required
-                    checked={form.consent}
-                    onChange={(e) => setForm({ ...form, consent: e.target.checked })}
-                  />
-                  <span>I agree Found For AI can email me about this request.</span>
-                </label>
-                <label className="revamp-hp" aria-hidden="true">
-                  Company website
-                  <input
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={form.gotcha}
-                    onChange={(e) => setForm({ ...form, gotcha: e.target.value })}
-                  />
-                </label>
-                <button className="revamp-btn block" type="submit" disabled={loading}>
-                  {loading ? 'Sending...' : LIVE_BUILD_CTA_LABEL}
-                </button>
-                <p className="revamp-note">
-                  We reply by email within one business day and send you times.
-                </p>
-                {error ? <p className="revamp-error">{error}</p> : null}
-              </form>
-            )}
+          <div className="revamp-wrap" style={{ maxWidth: 720 }}>
+            <h2>Book your free live build</h2>
+            <p className="revamp-lead">
+              Pick a time. Bring the one task and who does it.
+            </p>
+            <BookLiveBuildLink className="revamp-btn" testId="link-live-build-book">
+              {LIVE_BUILD_CTA_LABEL}
+            </BookLiveBuildLink>
+            <p className="revamp-note" style={{ textAlign: 'left' }}>
+              Free. 30 minutes. You keep what we build.
+            </p>
           </div>
         </section>
 

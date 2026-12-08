@@ -2,7 +2,8 @@ import { Link } from 'wouter';
 import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList } from '@/components/marketing/RevampBlocks';
 import { pricing } from '@/data/pricing';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema, serviceSchema } from '@/lib/revamp-schema';
 
@@ -62,9 +63,9 @@ export default function AiReceptionist() {
               AI Receptionist answers your business phone line when staff can't. It talks with callers naturally, answers common questions about the business, and books, reschedules, or routes callers into the tools you already use. Found For AI sets it up and is the local first call for changes.
             </p>
             <div className="revamp-ctas">
-              <Link href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
+              <BookLiveBuildLink className="revamp-btn">
                 {LIVE_BUILD_CTA_LABEL}
-              </Link>
+              </BookLiveBuildLink>
               <Link href={AUDIT_PATH} className="revamp-btn ghost">
                 {AUDIT_CTA_LABEL}
               </Link>
@@ -139,7 +140,7 @@ export default function AiReceptionist() {
         <FaqList items={FAQS} />
         <CtaBand
           title="Want this on your phone line?"
-          body="Book a free live build for one task, or get the free audit. We'll reply by email."
+          body="Book a free live build for one task, or get the free audit."
         />
       </div>
     </PageLayout>

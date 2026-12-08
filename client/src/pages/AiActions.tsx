@@ -3,7 +3,8 @@ import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList, HowItWorks } from '@/components/marketing/RevampBlocks';
 import { HOME_FAQS } from '@/data/revamp-copy';
 import { pricing } from '@/data/pricing';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema, tierServiceSchemas } from '@/lib/revamp-schema';
 
@@ -35,9 +36,9 @@ export default function AiActions() {
               AI Actions are a small layer on the site you already have. An assistant can request a consult, request a quote, or look up services and hours. The customer confirms the details. The request goes to your inbox.
             </p>
             <div className="revamp-ctas">
-              <Link href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
+              <BookLiveBuildLink className="revamp-btn">
                 {LIVE_BUILD_CTA_LABEL}
-              </Link>
+              </BookLiveBuildLink>
               <Link href={AUDIT_PATH} className="revamp-btn ghost">
                 {AUDIT_CTA_LABEL}
               </Link>

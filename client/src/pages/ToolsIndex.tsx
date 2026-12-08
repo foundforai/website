@@ -5,7 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { ClipboardList, FileText, ShieldCheck, ArrowRight } from 'lucide-react';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { tools } from '@/data/tools';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const SITE = 'https://foundforai.com';
 
@@ -121,14 +122,13 @@ export default function ToolsIndex() {
               The tools here give you the building blocks. Book a free live build for one task, or get the free audit to see what assistants find.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href={LIVE_BUILD_BOOKING_URL}
+              <BookLiveBuildLink
                 className="inline-block px-8 py-4 font-semibold rounded-lg text-white hover:opacity-90 transition-opacity"
                 style={{ backgroundColor: '#0F5FDB' }}
-                data-testid="link-tools-cta"
+                testId="link-tools-cta"
               >
                 {LIVE_BUILD_CTA_LABEL}
-              </Link>
+              </BookLiveBuildLink>
               <Link
                 href={AUDIT_PATH}
                 className="inline-block px-8 py-4 font-semibold rounded-lg border border-border hover:bg-muted transition-colors"

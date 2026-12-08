@@ -1,4 +1,5 @@
 import { Link } from 'wouter';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
 import { guaranteeLine, pricing } from '@/data/pricing';
 import { PROOF_BODY } from '@/data/revamp-copy';
 import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
@@ -124,13 +125,21 @@ export function CtaBand({
             <p>{body}</p>
           </div>
           <div className="revamp-band-action">
-            <Link href={href} className="revamp-btn">
-              {label}
-            </Link>
-            {secondaryLabel ? (
-              <Link href={secondaryHref} className="revamp-btn ghost">
-                {secondaryLabel}
+            {href === LIVE_BUILD_BOOKING_URL ? (
+              <BookLiveBuildLink className="revamp-btn">{label}</BookLiveBuildLink>
+            ) : (
+              <Link href={href} className="revamp-btn">
+                {label}
               </Link>
+            )}
+            {secondaryLabel ? (
+              secondaryHref === LIVE_BUILD_BOOKING_URL ? (
+                <BookLiveBuildLink className="revamp-btn ghost">{secondaryLabel}</BookLiveBuildLink>
+              ) : (
+                <Link href={secondaryHref} className="revamp-btn ghost">
+                  {secondaryLabel}
+                </Link>
+              )
             ) : null}
           </div>
         </div>
@@ -165,9 +174,7 @@ function TierCard({
           <li key={item}>{item}</li>
         ))}
       </ul>
-      <Link href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
-        {LIVE_BUILD_CTA_LABEL}
-      </Link>
+      <BookLiveBuildLink className="revamp-btn" />
       {moreHref && moreLabel ? (
         <p className="revamp-offer-more">
           <Link href={moreHref} className="revamp-link">

@@ -8,7 +8,8 @@ import { Link } from 'wouter';
 import { ArrowRight, Calendar, MapPin } from 'lucide-react';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { upcomingEventSchema } from '@/lib/community/schema';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { useCommunityEvents } from '@/lib/community/use-events';
 import type { PublicEvent } from '@/lib/community/types';
 
@@ -195,7 +196,7 @@ export default function Events() {
             Claude currently say about you, and what to fix.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href={LIVE_BUILD_BOOKING_URL}>
+            <BookLiveBuildLink>
               <Button
                 size="lg"
                 className="font-semibold"
@@ -205,7 +206,7 @@ export default function Events() {
                 {LIVE_BUILD_CTA_LABEL}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-            </Link>
+            </BookLiveBuildLink>
             <Link href={AUDIT_PATH}>
               <Button
                 size="lg"

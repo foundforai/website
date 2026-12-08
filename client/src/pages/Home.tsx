@@ -1,7 +1,8 @@
 import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList, HowItWorks, ProofSection, SampleReport, TierGrid } from '@/components/marketing/RevampBlocks';
 import { HOME_FAQS } from '@/data/revamp-copy';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema, tierServiceSchemas } from '@/lib/revamp-schema';
 
@@ -33,9 +34,9 @@ export default function Home() {
                 Utah businesses use Found For AI to show up when people ask ChatGPT and Gemini, and to hand the boring work to AI. Start with one free live build.
               </p>
               <div className="revamp-ctas">
-                <a href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
+                <BookLiveBuildLink className="revamp-btn">
                   {LIVE_BUILD_CTA_LABEL}
-                </a>
+                </BookLiveBuildLink>
                 <a href={AUDIT_PATH} className="revamp-btn ghost">
                   {AUDIT_CTA_LABEL}
                 </a>

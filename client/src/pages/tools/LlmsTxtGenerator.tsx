@@ -9,7 +9,8 @@ import { Badge } from '@/components/ui/badge';
 import { Plus, Trash2, Copy, Download, Check } from 'lucide-react';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { trackEvent } from '@/lib/analytics';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const SITE = 'https://foundforai.com';
 
@@ -463,14 +464,13 @@ export default function LlmsTxtGenerator() {
               llms.txt is one piece of getting found. Book a free live build for one task your team still does by hand, or get the free audit.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a
-                href={LIVE_BUILD_BOOKING_URL}
+              <BookLiveBuildLink
                 className="inline-block px-8 py-4 font-semibold rounded-lg text-white hover:opacity-90 transition-opacity"
                 style={{ backgroundColor: '#0F5FDB' }}
-                data-testid="link-tool-cta"
+                testId="link-tool-cta"
               >
                 {LIVE_BUILD_CTA_LABEL}
-              </a>
+              </BookLiveBuildLink>
               <a
                 href={AUDIT_PATH}
                 className="inline-block px-8 py-4 font-semibold rounded-lg border border-border"

@@ -4,7 +4,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ArrowRight, Check } from 'lucide-react';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 export default function AEO() {
   const benefits = [
@@ -59,12 +60,12 @@ export default function AEO() {
             At Found For AI, we do this by installing your <strong>AI Data Layer</strong> and strengthening your <strong>AI Visibility Layer</strong> — so AI assistants know who you are, what you offer, and when to recommend you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href={LIVE_BUILD_BOOKING_URL}>
+            <BookLiveBuildLink>
               <Button size="lg" className="font-semibold group" data-testid="button-hero-live-build">
                 {LIVE_BUILD_CTA_LABEL}
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-            </Link>
+            </BookLiveBuildLink>
             <Link href={AUDIT_PATH}>
               <Button variant="outline" size="lg" className="font-semibold" data-testid="button-hero-check">
                 {AUDIT_CTA_LABEL}

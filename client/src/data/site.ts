@@ -1,8 +1,8 @@
 /**
  * Destination for every "Book a free live build" button.
- * TODO: The real booking link is coming. Swap this one line when the scheduler is ready.
+ * Google Calendar appointment schedule for the free live build.
  */
-export const LIVE_BUILD_BOOKING_URL = '/live-build#book';
+export const LIVE_BUILD_BOOKING_URL = 'https://calendar.app.google/AYMUxxACaLnscpD98';
 
 export const LIVE_BUILD_CTA_LABEL = 'Book a free live build';
 export const AUDIT_CTA_LABEL = 'Get my free audit';

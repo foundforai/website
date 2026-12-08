@@ -6,7 +6,8 @@ import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
 import FAQSection from '@/components/FAQSection';
 import { breadcrumbList } from '@/lib/breadcrumb';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 export default function WhatIsAISEO() {
   const pageSchemas = [
@@ -170,12 +171,12 @@ export default function WhatIsAISEO() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link href={LIVE_BUILD_BOOKING_URL}>
+                <BookLiveBuildLink>
                   <Button size="lg" className="font-semibold group" style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }} data-testid="button-live-build-cta">
                     {LIVE_BUILD_CTA_LABEL}
                     <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                   </Button>
-                </Link>
+                </BookLiveBuildLink>
                 <Link href={AUDIT_PATH}>
                   <Button size="lg" variant="outline" className="font-semibold" data-testid="button-get-audit-cta">
                     {AUDIT_CTA_LABEL}

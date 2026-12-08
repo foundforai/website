@@ -2,7 +2,8 @@ import { Link } from 'wouter';
 import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList } from '@/components/marketing/RevampBlocks';
 import { pricing } from '@/data/pricing';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema } from '@/lib/revamp-schema';
 
@@ -68,9 +69,9 @@ export default function Visibility() {
               AI visibility, also called AEO, is how assistants learn that you exist, what you do, and where you work. AI Actions is how they finish the job once they find you.
             </p>
             <div className="revamp-ctas">
-              <Link href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
+              <BookLiveBuildLink className="revamp-btn">
                 {LIVE_BUILD_CTA_LABEL}
-              </Link>
+              </BookLiveBuildLink>
               <Link href={AUDIT_PATH} className="revamp-btn ghost">
                 {AUDIT_CTA_LABEL}
               </Link>

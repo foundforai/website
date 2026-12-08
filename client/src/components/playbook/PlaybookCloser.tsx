@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { pricing } from '@/data/pricing';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const SEVEN_DAY_STEPS = [
   'Install and validate the correct structured data across your site (schema markup, JSON-LD).',
@@ -105,15 +106,14 @@ export default function PlaybookCloser() {
             </div>
           </div>
           <div className="flex flex-col gap-2">
-            <a
-              href={LIVE_BUILD_BOOKING_URL}
+            <BookLiveBuildLink
               className="shrink-0 inline-flex items-center justify-center gap-2 text-white font-semibold px-5 py-3.5 rounded-xl text-sm sm:text-base transition hover:opacity-90 whitespace-nowrap"
               style={{ backgroundColor: '#0F5FDB' }}
-              data-testid="playbook-closer-cta"
+              testId="playbook-closer-cta"
             >
               {LIVE_BUILD_CTA_LABEL}
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </BookLiveBuildLink>
             <a
               href={AUDIT_PATH}
               className="shrink-0 inline-flex items-center justify-center font-semibold px-5 py-3 rounded-xl text-sm border border-slate-200"

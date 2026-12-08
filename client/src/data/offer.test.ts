@@ -11,8 +11,14 @@ const blog = readFileSync(new URL('./blog-posts.ts', import.meta.url), 'utf8');
 const llms = readFileSync(new URL('../../public/llms.txt', import.meta.url), 'utf8');
 
 const tests: Array<[string, () => void]> = [
-  ['booking url is the single placeholder', () => {
-    assert(LIVE_BUILD_BOOKING_URL === '/live-build#book', `unexpected booking url: ${LIVE_BUILD_BOOKING_URL}`);
+  ['booking url is the calendar link', () => {
+    const site = readFileSync(new URL('./site.ts', import.meta.url), 'utf8');
+    assert(
+      LIVE_BUILD_BOOKING_URL === 'https://calendar.app.google/AYMUxxACaLnscpD98',
+      `unexpected booking url: ${LIVE_BUILD_BOOKING_URL}`,
+    );
+    assert(!site.includes('#book'), 'booking hash placeholder still in site.ts');
+    assert(!/TODO/i.test(site), 'booking TODO still in site.ts');
     assert(PARENT_BRAND_LINE === 'Found For AI is a brand of Fripse LLC.', 'parent line changed');
   }],
   ['published prices', () => {

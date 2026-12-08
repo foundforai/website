@@ -3,7 +3,8 @@ import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList, TierGrid } from '@/components/marketing/RevampBlocks';
 import { HOME_FAQS } from '@/data/revamp-copy';
 import { pricing } from '@/data/pricing';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema, tierServiceSchemas } from '@/lib/revamp-schema';
 
@@ -35,9 +36,9 @@ export default function Services() {
               Monitoring and visibility is how assistants find you. AI Actions, an AI Receptionist, and workflow setup are how the work gets done. Start with a free live build, or get the free audit.
             </p>
             <div className="revamp-ctas">
-              <Link href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
+              <BookLiveBuildLink className="revamp-btn">
                 {LIVE_BUILD_CTA_LABEL}
-              </Link>
+              </BookLiveBuildLink>
               <Link href={AUDIT_PATH} className="revamp-btn ghost">
                 {AUDIT_CTA_LABEL}
               </Link>

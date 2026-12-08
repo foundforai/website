@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Link, useRoute } from 'wouter';
 import PageLayout from '@/components/PageLayout';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH } from '@/data/site';
 import { Badge } from '@/components/ui/badge';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { blogPostsBySlug } from '@/data/blog-posts';
@@ -140,7 +141,7 @@ export default function BlogPost() {
           ) : (
             <div className="mt-12 pt-8 border-t">
               <p className="text-sm text-muted-foreground">
-                <Link href={LIVE_BUILD_BOOKING_URL} className="text-primary hover:underline">{LIVE_BUILD_CTA_LABEL}</Link>
+                <BookLiveBuildLink className="text-primary hover:underline" />
                 {' '}or{' '}
                 <Link href={AUDIT_PATH} className="text-primary hover:underline">{AUDIT_CTA_LABEL.toLowerCase()}</Link>.
               </p>

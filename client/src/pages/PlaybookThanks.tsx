@@ -3,7 +3,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Download, ArrowRight } from 'lucide-react';
 import { pricing } from '@/data/pricing';
-import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 export default function PlaybookThanks() {
   return (
@@ -53,7 +54,7 @@ export default function PlaybookThanks() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <a href={LIVE_BUILD_BOOKING_URL} data-testid="link-playbook-thanks-book-call">
+              <BookLiveBuildLink testId="link-playbook-thanks-book-call">
                 <Button
                   size="lg"
                   className="font-semibold group"
@@ -62,7 +63,7 @@ export default function PlaybookThanks() {
                   {LIVE_BUILD_CTA_LABEL}
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-              </a>
+              </BookLiveBuildLink>
               <a href={AUDIT_PATH}>
                 <Button size="lg" variant="outline" className="font-semibold">
                   {AUDIT_CTA_LABEL}
