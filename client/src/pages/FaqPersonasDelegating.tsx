@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "How long does it take before AI tools like ChatGPT actually start mentioning my business after the work is done?",
-    a: `Nobody can say when an assistant will mention you, or promise that it will. Some tools read a public page change sooner than others. ${pricing.monitoring.name} is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}. The first month covers the fixes, and later months re-test. If something we set up is wrong, missing, or breaks within ${pricing.fixItFreeDays} days, we fix it at no extra cost.`,
+    a: `Nobody can say when an assistant will mention you, or promise that it will. Some tools read a public page change sooner than others. ${pricing.monitoring.name} is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}. The first month covers the fixes, and later months re-test. If something we set up breaks within ${pricing.fixItFreeDays} days, we fix it free.`,
   },
   {
     q: "If I do nothing about AI search right now, am I going to lose customers to competitors who already did this?",
@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: "Do I need to learn any of this to make it work, or can I just hand it off?",
-    a: `You can hand it off. ${pricing.monitoring.name} is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}, and the first month covers the fixes. We need your services, where you work, and who you serve, plus website access or a contact at your web agency. After that you get a plain monthly report. You check the report. You do not have to do the work.`,
+    a: `You can hand it off. It starts with a 20-minute intake call. ${pricing.monitoring.name} is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}, and the first month covers the fixes. We need your services, where you work, and who you serve, plus website access or a contact at your web agency. After that you get a plain monthly report. You check the report. You do not have to do the work.`,
   },
   {
     q: "What do I actually need to provide to get started — what's on me versus on you?",
