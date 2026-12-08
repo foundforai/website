@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Plus, Trash2, Copy, Download, Check } from 'lucide-react';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { trackEvent } from '@/lib/analytics';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const SITE = 'https://foundforai.com';
 
@@ -459,18 +460,24 @@ export default function LlmsTxtGenerator() {
               Want the whole AI visibility layer done for you?
             </h2>
             <p className="text-base md:text-lg text-muted-foreground mb-6 max-w-2xl mx-auto leading-relaxed">
-              llms.txt is one piece. The full visibility layer also includes schema
-              markup, intent-based FAQs, and entity cleanup. Our AI Visibility Fix
-              installs all of it in seven business days, flat fee.
+              llms.txt is one piece of getting found. Book a free live build for one task your team still does by hand, or get the free audit.
             </p>
-            <a
-              href="https://foundforai.com/book-call"
-              className="inline-block px-8 py-4 font-semibold rounded-lg text-white hover:opacity-90 transition-opacity"
-              style={{ backgroundColor: '#0F5FDB' }}
-              data-testid="link-tool-cta"
-            >
-              → Request a consult
-            </a>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href={LIVE_BUILD_BOOKING_URL}
+                className="inline-block px-8 py-4 font-semibold rounded-lg text-white hover:opacity-90 transition-opacity"
+                style={{ backgroundColor: '#0F5FDB' }}
+                data-testid="link-tool-cta"
+              >
+                {LIVE_BUILD_CTA_LABEL}
+              </a>
+              <a
+                href={AUDIT_PATH}
+                className="inline-block px-8 py-4 font-semibold rounded-lg border border-border"
+              >
+                {AUDIT_CTA_LABEL}
+              </a>
+            </div>
             <p className="text-sm text-muted-foreground mt-4">
               No pitch. No obligation. Just clarity.
             </p>

@@ -8,6 +8,7 @@ import { Link } from 'wouter';
 import { ArrowRight, Calendar, MapPin } from 'lucide-react';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { upcomingEventSchema } from '@/lib/community/schema';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { useCommunityEvents } from '@/lib/community/use-events';
 import type { PublicEvent } from '@/lib/community/types';
 
@@ -44,7 +45,7 @@ export default function Events() {
             '@type': 'EventSeries',
             '@id': 'https://foundforai.com/events#series',
             name: 'Found For AI Workshops',
-            description: 'Scheduled workshops from Found For AI and sister-company sessions listed with their host.',
+            description: 'Scheduled workshops from Found For AI.',
             url: PAGE_URL,
             organizer: { '@id': 'https://foundforai.com/#org' },
             subEvent: scheduled,
@@ -187,23 +188,35 @@ export default function Events() {
       <section className="py-16 md:py-24 border-t">
         <div className="max-w-2xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Want to know how AI sees your business right now?
+            Start with a free live build, or see how AI talks about your business.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Run the free AI visibility audit. It shows you what ChatGPT, Gemini, Perplexity, and
+            A live build takes one task you still do by hand. The free audit shows what ChatGPT, Gemini, Perplexity, and
             Claude currently say about you, and what to fix.
           </p>
-          <Link href="/audit">
-            <Button
-              size="lg"
-              className="mt-8 font-semibold"
-              style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }}
-              data-testid="button-events-cta-audit"
-            >
-              Get my free audit
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </Link>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href={LIVE_BUILD_BOOKING_URL}>
+              <Button
+                size="lg"
+                className="font-semibold"
+                style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }}
+                data-testid="button-events-cta-live-build"
+              >
+                {LIVE_BUILD_CTA_LABEL}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+            <Link href={AUDIT_PATH}>
+              <Button
+                size="lg"
+                variant="outline"
+                className="font-semibold"
+                data-testid="button-events-cta-audit"
+              >
+                {AUDIT_CTA_LABEL}
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
     </PageLayout>

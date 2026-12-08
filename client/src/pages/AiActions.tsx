@@ -3,6 +3,7 @@ import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList, HowItWorks } from '@/components/marketing/RevampBlocks';
 import { HOME_FAQS } from '@/data/revamp-copy';
 import { pricing } from '@/data/pricing';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema, tierServiceSchemas } from '@/lib/revamp-schema';
 
@@ -34,13 +35,18 @@ export default function AiActions() {
               AI Actions are a small layer on the site you already have. An assistant can request a consult, request a quote, or look up services and hours. The customer confirms the details. The request goes to your inbox.
             </p>
             <div className="revamp-ctas">
-              <Link href="/audit" className="revamp-btn">
-                Get my free audit
+              <Link href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
+                {LIVE_BUILD_CTA_LABEL}
               </Link>
-              <Link href="/dental" className="revamp-btn ghost">
-                For dentists and orthodontists
+              <Link href={AUDIT_PATH} className="revamp-btn ghost">
+                {AUDIT_CTA_LABEL}
               </Link>
             </div>
+            <p style={{ marginTop: 16 }}>
+              <Link href="/dental" className="revamp-link">
+                For dentists and orthodontists →
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -103,8 +109,8 @@ export default function AiActions() {
 
         <FaqList items={HOME_FAQS} />
         <CtaBand
-          title="See where an assistant gets stuck."
-          body="The audit runs one key journey with two assistants and sends a plain report. It does not book anything."
+          title="Start with one task, or see where an assistant gets stuck."
+          body="A live build takes one task you still do by hand. The audit runs one key journey with two assistants and sends a plain report."
         />
       </div>
     </PageLayout>

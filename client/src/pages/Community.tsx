@@ -58,7 +58,6 @@ export default function Community() {
   const testimonials = useApprovedTestimonials();
   const upcoming = events.filter((event) => event.timing === 'upcoming');
   const hostedHere = upcoming.filter((event) => event.hostBrand === 'foundforai');
-  const sisterEvents = upcoming.filter((event) => event.hostBrand === 'fripse');
 
   return (
     <PageLayout
@@ -190,23 +189,10 @@ export default function Community() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 border-t">
-        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Sister company</h2>
-          <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
-            Looking to bring AI into your everyday business operations? Our sister company,{' '}
-            <a href="https://fripseai.com" className={linkClass}>
-              Fripse AI
-            </a>
-            , provides practical AI assessments, workflow automation, and employee training.
-          </p>
-        </div>
-      </section>
-
       <section id="workshops" className="py-16 md:py-20 border-t bg-muted/30">
         <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Upcoming workshops</h2>
-          {hostedHere.length === 0 && sisterEvents.length === 0 ? (
+          {hostedHere.length === 0 ? (
             <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
               No workshops scheduled yet.{' '}
               <Link href="/events#host-a-workshop" className={linkClass}>
@@ -217,9 +203,6 @@ export default function Community() {
           ) : (
             <div className="mt-6 space-y-4">
               {hostedHere.map((event) => (
-                <EventLine key={event.id} event={event} />
-              ))}
-              {sisterEvents.map((event) => (
                 <EventLine key={event.id} event={event} />
               ))}
             </div>

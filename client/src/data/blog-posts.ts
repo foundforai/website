@@ -33,7 +33,6 @@ export interface BlogPost {
   schemaDescription?: string;
   keywords?: string;
   articleSection?: string;
-  hasMentions?: boolean;
   mentions?: Array<{ name: string; url: string }>;
   faqs?: Array<{ question: string; answer: string }>;
   customCta?: BlogPostCustomCta;
@@ -1207,7 +1206,7 @@ export const blogPosts: BlogPost[] = [
     title: 'The 5 Things AI Checks Before Recommending a Local Business',
     subtitle: 'If ChatGPT, Google AI, or Perplexity isn\'t recommending your business, one of these five things is almost always the reason.',
     date: '2026-04-21',
-    dateModified: '2026-04-21',
+    dateModified: '2026-12-08',
     author: 'Dustin Crump',
     excerpt: 'AI tools recommend one or two local businesses — not ten. Here are the 5 things ChatGPT, Google AI, and Perplexity check before picking yours.',
     readTime: '8 min read',
@@ -1307,13 +1306,13 @@ export const blogPosts: BlogPost[] = [
 
         <h2>Ready to move on this?</h2>
 
-        <p>If you read this and thought <em>I don't want to learn what JSON-LD is, I just want this fixed</em> — that's exactly what we do.</p>
+        <p>If you read this and thought you do not want to learn what JSON-LD is, you just want this fixed, that is the visibility work we do.</p>
 
-        <p>The <strong>AI Visibility Fix</strong> is a one time, done-for-you implementation. We install the correct AI-readable layer, correct your entity foundation, and clean up anything keeping AI from understanding the business. Delivered in seven business days. Flat fee, no retainer, full walkthrough of every change we made.</p>
+        <p><strong>Monitoring + Visibility</strong> is $199 to $399 per month. It covers visibility tuning, monthly re-tests, follow-up help for quiet leads, and a plain monthly report. A free live build is a separate 30-minute start if you want one task built with you first.</p>
 
-        <p>Backed by our 60-day <strong>We Fix It Free Guarantee</strong> — if anything isn't working the way we promised, we fix it on us.</p>
+        <p>Setups we install are backed by a 60-day <strong>We Fix It Free</strong> guarantee. If something we set up is wrong, missing, or breaks, we fix it at no additional cost.</p>
 
-        <p>The fastest way to find out if it's a fit is a 15-minute call. We look at your site, tell you what we'd fix and what we wouldn't, and you decide from there. No pitch.</p>
+        <p>The fastest way to start is a <a href="/live-build" class="text-primary hover:underline">free live build</a>, or the <a href="/audit" class="text-primary hover:underline">free audit</a>.</p>
       `,
   },
   {
@@ -1482,64 +1481,46 @@ export const blogPosts: BlogPost[] = [
     title: 'The Missing Half of AI SEO: Automating What Happens After You\'re Found',
     date: '2025-01-25',
     author: 'Dustin Crump',
-    excerpt: 'Getting found by AI is only half the game. The other half is what happens after—the follow-up, the workflow, the automation. That\'s where Fripse AI comes in.',
+    dateModified: '2026-12-08',
+    excerpt: 'Getting found by AI is only half the job. The other half is the follow-up, the quote, and the task your team still does by hand.',
     readTime: '5 min read',
     image: aiAutomationImg,
-    metaDescription: 'Getting found by AI is only half the game. The other half is what happens after—the follow-up, the workflow, the automation. That\'s where Fripse AI comes in.',
-    hasMentions: true,
+    metaDescription: 'Getting found by AI is only half the job. Found For AI can build the follow-up, the quote, or the task your team still does by hand.',
     content: `
         <h2>Visibility Is Just Step One</h2>
 
-        <p>Optimizing your website for AI search is crucial—but it's only the first step in the new digital landscape. Once an AI system finds you, the next question is:</p>
+        <p>Optimizing your website for AI search is important, and it is only the first step. Once an AI system finds you, the next question is:</p>
 
         <p><strong>What happens next?</strong></p>
 
-        <p>If the customer asks a chatbot to contact you, book a service, or get a quote—does your system handle that smoothly, or does the lead vanish into an inbox?</p>
+        <p>If the customer asks a chatbot to contact you, book a service, or get a quote, does your system handle that smoothly, or does the lead vanish into an inbox?</p>
 
-        <p>AI SEO gets you discovered. Automation keeps you connected.</p>
+        <p>Getting found is step one. Putting AI to work on the task is step two.</p>
 
-        <h2>The Invisible Gap Most Businesses Miss</h2>
+        <h2>The Gap Most Businesses Miss</h2>
 
-        <p>Many websites are still built like billboards: they get seen, but they don't talk back. Today's customer expects instant replies, frictionless scheduling, and fast follow-ups—all powered by automation.</p>
+        <p>Many websites are still built like billboards: they get seen, but they don't talk back. Today's customer expects a reply, a quote, or a follow-up without waiting on someone to retype the same notes.</p>
 
-        <p>Even if you're winning the AI SEO race, without automation, you're still leaking opportunity.</p>
+        <p>Even if you're winning the AI search race, a task your team still does by hand is time you don't get back.</p>
 
-        <h2>Enter Fripse AI</h2>
+        <h2>What Found For AI Does With That Task</h2>
 
-        <p>That's where <a href="https://fripse.com" target="_blank" rel="noopener" class="text-primary hover:underline">Fripse AI</a> comes in. They design the systems that take over once visibility turns into interest—automating things like:</p>
-
-        <ul>
-          <li>Lead follow-up sequences</li>
-          <li>Scheduling and reminders</li>
-          <li>Workflow routing</li>
-          <li>Client communication templates</li>
-          <li>CRM integrations</li>
-        </ul>
-
-        <p>We handle getting you found by AI; they handle what happens after you're found.</p>
-
-        <h2>Why This Matters Now</h2>
-
-        <p>The same AI that helps customers discover you can also manage your backend operations—if it's implemented correctly. The winners of the next decade won't just have websites optimized for AI search; they'll have businesses optimized for AI performance.</p>
-
-        <h2>The Partnership Approach</h2>
-
-        <p>We built Found For AI to prepare small businesses for the age of AI visibility. We partner with Fripse AI to make sure that visibility turns into results.</p>
-
-        <p>Together, we help business owners:</p>
+        <p>Found For AI can build that next step with you. On a free 30-minute live build, you pick one task, we build the AI version with you, and you keep it. If you want it set up in the tools you already use, tested, and handed over, Workflow Setup starts at $1,500.</p>
 
         <ul>
-          <li>Get discovered</li>
-          <li>Capture leads automatically</li>
-          <li>Follow up consistently</li>
-          <li>And grow with less manual effort</li>
+          <li>Quote follow-ups and review replies</li>
+          <li>A text or email after a missed call</li>
+          <li>Intake from a messy form or spreadsheet</li>
+          <li>A consult or quote request an assistant can send, with the customer confirming first</li>
         </ul>
+
+        <p>Getting found, when people ask ChatGPT or Gemini, is a separate step: Monitoring + Visibility, $199 to $399 per month. Nobody can promise a recommendation.</p>
 
         <h2>The Takeaway</h2>
 
-        <p>Being visible to AI is powerful. But being ready to respond when AI sends you business—that's where real growth happens.</p>
+        <p>Being visible to AI is useful. Being ready to do the next task without doing it by hand is the other half.</p>
 
-        <p>Learn more about how automation can amplify your AI visibility at <a href="https://fripse.com" target="_blank" rel="noopener" class="text-primary hover:underline">Fripse AI</a>.</p>
+        <p>Start with one task on the <a href="/live-build" class="text-primary hover:underline">free live build</a>, or see the published steps on <a href="/services" class="text-primary hover:underline">services</a>.</p>
       `,
   },
   {

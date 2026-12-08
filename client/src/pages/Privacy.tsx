@@ -1,5 +1,6 @@
 import PageLayout from '@/components/PageLayout';
 import { breadcrumbList } from '@/lib/breadcrumb';
+import { PARENT_BRAND_LINE } from '@/data/site';
 
 const EFFECTIVE_DATE = 'August 27, 2026';
 
@@ -39,7 +40,7 @@ export default function Privacy() {
               <p className="text-muted-foreground leading-relaxed">
                 Found For AI ("Found For AI", "we", "us", or "our") operates the website
                 {' '}<a href="https://foundforai.com" className="text-primary hover:underline">https://foundforai.com</a>{' '}
-                and provides AI visibility consulting services. This Privacy Policy explains what
+                and provides AI visibility consulting services. {PARENT_BRAND_LINE} This Privacy Policy explains what
                 information we collect, how we use it, and the choices you have. By using our website
                 or services, you agree to the practices described below.
               </p>

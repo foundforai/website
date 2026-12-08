@@ -4,6 +4,7 @@ import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { breadcrumbList } from '@/lib/breadcrumb';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const whatIsSchemas = [
   breadcrumbList([
@@ -182,12 +183,19 @@ export default function WhatIsFoundForAI() {
           {/* Primary CTA */}
           <div className="mb-16 py-8 border-t border-border">
             <p className="text-sm text-muted-foreground mb-4">If you want help implementing this, start here.</p>
-            <Link href="/book-call" data-testid="link-cta-book-call">
-              <Button size="lg" className="text-lg" style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }}>
-                Request a consult
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link href={LIVE_BUILD_BOOKING_URL} data-testid="link-cta-book-call">
+                <Button size="lg" className="text-lg" style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }}>
+                  {LIVE_BUILD_CTA_LABEL}
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+              <Link href={AUDIT_PATH}>
+                <Button size="lg" variant="outline" className="text-lg">
+                  {AUDIT_CTA_LABEL}
+                </Button>
+              </Link>
+            </div>
           </div>
 
           {/* Implementation Options (What we do, moved below) */}
@@ -227,9 +235,9 @@ export default function WhatIsFoundForAI() {
                 See All Services
               </Button>
             </Link>
-            <Link href="/book-call" data-testid="link-book-call">
+            <Link href={LIVE_BUILD_BOOKING_URL} data-testid="link-book-call">
               <Button variant="outline" size="lg">
-                Request a consult
+                {LIVE_BUILD_CTA_LABEL}
               </Button>
             </Link>
           </div>

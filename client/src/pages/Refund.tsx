@@ -1,5 +1,6 @@
 import PageLayout from '@/components/PageLayout';
 import { breadcrumbList } from '@/lib/breadcrumb';
+import { pricing } from '@/data/pricing';
 
 const EFFECTIVE_DATE = 'June 17, 2026';
 
@@ -41,7 +42,7 @@ export default function Refund() {
 
           <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 mb-12">
             <p className="text-base md:text-lg font-medium text-foreground leading-relaxed">
-              <span className="font-bold">Plain-English summary:</span> We work on custom engagements scoped to your business. The specific fees, payment schedule, and cancellation terms live in your written proposal — and everything we install is backed by a 60-day We Fix It Free guarantee.
+              <span className="font-bold">Plain-English summary:</span> Published tiers have fixed starting prices. Multi-location and agency work is scoped to the footprint. The fees, payment schedule, and cancellation terms for your project live in the written proposal you approve before work begins, and the work we set up is backed by a 60-day We Fix It Free guarantee.
             </p>
           </div>
 
@@ -51,7 +52,7 @@ export default function Refund() {
                 1. How engagements are priced
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-3">
-                Found For AI is an AI visibility agency. We don't sell fixed packages off a shelf — we scope each engagement to your goals, footprint, and budget. The exact fees, deposit, payment schedule, and cancellation terms for your project are defined in the written proposal or statement of work you approve before any work begins.
+                Found For AI publishes fixed starting prices. Monitoring + Visibility is {pricing.monitoring.priceLabel} {pricing.monitoring.cadenceLabel}. Put AI to work includes AI Actions Setup at {pricing.setup.priceLabel} {pricing.setup.cadenceLabel}, AI Receptionist at {pricing.receptionist.priceLabel} with {pricing.receptionist.cadenceLabel}, and Workflow Setup {pricing.workflow.priceLabel.toLowerCase()} {pricing.workflow.cadenceLabel}. Multi-location and agency work is still scoped to the footprint. The exact fees, deposit, payment schedule, and cancellation terms are defined in the written proposal or statement of work you approve before any work begins.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 If anything in this page conflicts with a proposal you've signed, the signed proposal controls.

@@ -571,6 +571,8 @@ html {
 }
 
 .revamp-price small {
+  display: block;
+  margin-top: 4px;
   font-size: 14px;
   color: hsl(220 10% 42%);
   font-weight: 600;
@@ -687,7 +689,23 @@ html {
 }
 
 .revamp-band-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
   text-align: right;
+}
+
+.revamp-step-label {
+  margin: 28px 0 0;
+  font: 700 13px Montserrat, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: hsl(216 87% 46%);
+}
+
+.revamp-tiers.solo {
+  grid-template-columns: minmax(0, 380px);
 }
 
 .revamp-faq {
@@ -870,6 +888,7 @@ html {
   }
 
   .revamp-band-action {
+    align-items: stretch;
     text-align: left;
   }
 
@@ -910,7 +929,10 @@ html {
 }
 
 .site-header-actions .revamp-btn {
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  max-width: 148px;
+  line-height: 1.15;
 }
 
 .site-header-inner > a {
@@ -918,6 +940,10 @@ html {
 }
 
 @media (max-width: 1180px) {
+  .site-nav-audit {
+    display: none;
+  }
+
   .site-nav {
     gap: 12px;
   }

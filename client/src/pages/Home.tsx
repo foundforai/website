@@ -1,6 +1,7 @@
 import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList, HowItWorks, ProofSection, SampleReport, TierGrid } from '@/components/marketing/RevampBlocks';
 import { HOME_FAQS } from '@/data/revamp-copy';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema, tierServiceSchemas } from '@/lib/revamp-schema';
 
@@ -15,8 +16,8 @@ const schemas = [
 export default function Home() {
   return (
     <PageLayout
-      title="AI can find you. Now let it finish the job. | Found For AI"
-      description="Your customers are asking AI assistants to find a business and reach out for them. We make sure the assistant can actually send you the consult or quote request, with the right details."
+      title="Get found by AI. Then put it to work. | Found For AI"
+      description="Utah businesses use Found For AI to show up when people ask ChatGPT and Gemini, and to hand the boring work to AI. Start with one free live build."
       canonical="https://foundforai.com/"
       schemas={schemas}
     >
@@ -24,25 +25,25 @@ export default function Home() {
         <section className="revamp-hero">
           <div className="revamp-wrap revamp-hero-grid">
             <div>
-              <span className="revamp-eyebrow">AI Actions for local businesses</span>
+              <span className="revamp-eyebrow">Salt Lake City, Utah</span>
               <h1>
-                AI can find you. <em>Now let it finish the job.</em>
+                Get found by AI. <em>Then put it to work.</em>
               </h1>
               <p className="revamp-lead">
-                Your customers are asking AI assistants to find a business and reach out for them. We make sure the assistant can actually send you the consult or quote request, with the right details, instead of giving up and picking someone else.
+                Utah businesses use Found For AI to show up when people ask ChatGPT and Gemini, and to hand the boring work to AI. Start with one free live build.
               </p>
               <div className="revamp-ctas">
-                <a href="/audit" className="revamp-btn">
-                  Get my free audit
+                <a href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
+                  {LIVE_BUILD_CTA_LABEL}
                 </a>
-                <a href="#how" className="revamp-btn ghost">
-                  See how it works
+                <a href={AUDIT_PATH} className="revamp-btn ghost">
+                  {AUDIT_CTA_LABEL}
                 </a>
               </div>
               <ul className="revamp-ticks">
-                <li>Free audit</li>
-                <li>Report in 3 business days</li>
-                <li>Dental and ortho specialists</li>
+                <li>Free</li>
+                <li>30 minutes</li>
+                <li>You keep what we build</li>
               </ul>
             </div>
             <SampleReport />
@@ -78,16 +79,16 @@ export default function Home() {
         <HowItWorks />
 
         <CtaBand
-          title="See what happens when AI tries to reach you."
-          body="Tell us your website and the action you care about. We'll send you a short report showing what worked, what broke, and what to fix first."
+          title="Bring one task. We'll build it with you."
+          body="Free, 30 minutes, and you keep what we build. Or get the free audit if you want to see where an assistant gets stuck."
         />
 
         <ProofSection title="It's already working." />
         <TierGrid />
         <FaqList items={HOME_FAQS} />
         <CtaBand
-          title="Ready to see your report?"
-          body="Free, plain, and focused on the one action that matters most to you."
+          title="Ready when you are."
+          body="Book a free live build, or get the free audit."
         />
       </div>
     </PageLayout>

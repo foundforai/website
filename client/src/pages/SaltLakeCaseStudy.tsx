@@ -71,9 +71,10 @@ export default function SaltLakeCaseStudy() {
         </section>
 
         <CtaBand
-          title="Get your free dental audit."
-          body="We'll have AI assistants try to request a visit at your practice and show you exactly what happens."
-          href="/audit?vertical=dental"
+          title="Start with one free live build."
+          body="Or get the free dental audit and we'll have assistants try to request a visit at the practice."
+          secondaryHref="/audit?vertical=dental"
+          secondaryLabel="Get my free dental audit"
         />
       </div>
     </PageLayout>

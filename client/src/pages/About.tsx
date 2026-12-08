@@ -3,6 +3,7 @@ import PageLayout from '@/components/PageLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Check, ExternalLink } from 'lucide-react';
 import { breadcrumbList } from '@/lib/breadcrumb';
+import { PARENT_BRAND_LINE } from '@/data/site';
 
 const aboutSchemas = [
   breadcrumbList([
@@ -119,9 +120,8 @@ export default function About() {
           </div>
 
           <div className="mt-12">
-            <h2 className="text-2xl font-bold mb-4">Our Partner</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Found For AI is part of the Fripse AI ecosystem. If you need automation, CRM workflows, or AI-powered internal tools, visit <a href="https://fripse.com" target="_blank" rel="noopener" className="text-primary hover:underline" data-testid="link-fripse-partner">Fripse AI</a>.
+              {PARENT_BRAND_LINE}
             </p>
           </div>
 

@@ -8,6 +8,7 @@ import { Loader2, AlertCircle, AlertTriangle, Info, CheckCircle2, Code } from 'l
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { trackEvent } from '@/lib/analytics';
 import { validate, type ValidationResult, type SchemaCheck, type ParsedNode } from '@/lib/schema-validator';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const SITE = 'https://foundforai.com';
 
@@ -416,18 +417,24 @@ export default function SchemaValidator() {
               Want us to fix the gaps instead of just finding them?
             </h2>
             <p className="text-base md:text-lg text-muted-foreground mb-6 max-w-2xl mx-auto leading-relaxed">
-              Our AI Visibility Fix installs the full schema layer — Organization,
-              LocalBusiness, Service, BlogPosting, FAQPage, and an entity graph that ties it
-              all together — in seven business days, flat fee.
+              Book a free live build for one task, or get the free audit to see what assistants find on your site.
             </p>
-            <a
-              href="https://foundforai.com/book-call"
-              className="inline-block px-8 py-4 font-semibold rounded-lg text-white hover:opacity-90 transition-opacity"
-              style={{ backgroundColor: '#0F5FDB' }}
-              data-testid="link-validator-cta"
-            >
-              → Request a consult
-            </a>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href={LIVE_BUILD_BOOKING_URL}
+                className="inline-block px-8 py-4 font-semibold rounded-lg text-white hover:opacity-90 transition-opacity"
+                style={{ backgroundColor: '#0F5FDB' }}
+                data-testid="link-validator-cta"
+              >
+                {LIVE_BUILD_CTA_LABEL}
+              </a>
+              <a
+                href={AUDIT_PATH}
+                className="inline-block px-8 py-4 font-semibold rounded-lg border border-border"
+              >
+                {AUDIT_CTA_LABEL}
+              </a>
+            </div>
             <p className="text-sm text-muted-foreground mt-4">
               No pitch. No obligation. Just clarity.
             </p>

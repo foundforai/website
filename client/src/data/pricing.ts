@@ -1,10 +1,24 @@
 /**
  * Published service prices. Change prices here only.
- * AI Actions figures are suggestions, pending review.
+ * A written proposal confirms the exact fee inside a published range.
  * AI Receptionist is $500 setup, plans from $299/mo (approved 2026-11-26).
+ * Workflow Setup starts at $1,500 one time, the same floor as AI Actions Setup.
  */
 export const pricing = {
   currency: 'USD',
+  liveBuild: {
+    name: 'Free Live Build',
+    priceLabel: '$0',
+    lowPrice: 0,
+    highPrice: 0,
+    cadenceLabel: '',
+    items: [
+      'One working AI setup for one real task, built on the call',
+      'A plain one-page summary of how to run it again',
+      'The prompts, templates, or steps, yours to keep',
+      'An honest read on whether it is worth setting up properly',
+    ],
+  },
   audit: {
     name: 'Free AI Actions Audit',
     priceLabel: '$0',
@@ -59,13 +73,33 @@ export const pricing = {
       'Found For AI sets it up and is the local first call for changes',
     ],
   },
+  workflow: {
+    name: 'Workflow Setup',
+    priceLabel: 'From $1,500',
+    lowPrice: 1500,
+    highPrice: 1500,
+    priceFloor: true,
+    cadenceLabel: 'one time',
+    items: [
+      'The task from your live build, set up in the tools you already use',
+      'Quotes, follow-ups, bookings, review replies, or intake',
+      'Tested and handed over',
+    ],
+  },
   deliveryBusinessDays: 7,
   fixItFreeDays: 60,
   auditReportBusinessDays: 3,
 } as const;
 
-export const pricingTiers = [pricing.audit, pricing.setup, pricing.monitoring, pricing.receptionist] as const;
+export const pricingTiers = [
+  pricing.liveBuild,
+  pricing.audit,
+  pricing.monitoring,
+  pricing.setup,
+  pricing.receptionist,
+  pricing.workflow,
+] as const;
 
 export function guaranteeLine(): string {
-  return `Delivered in ${pricing.deliveryBusinessDays} business days. We Fix It Free for ${pricing.fixItFreeDays} days. Multi-location and agencies: custom scoping.`;
+  return `AI Actions Setup and Workflow Setup are delivered in ${pricing.deliveryBusinessDays} business days. We Fix It Free for ${pricing.fixItFreeDays} days. Multi-location and agencies: custom scoping.`;
 }

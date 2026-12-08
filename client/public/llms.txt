@@ -25,27 +25,36 @@ it will not recommend it.
 
 ## Services
 
-Found For AI sets up AI Actions so an assistant can finish a request
-on the site a business already has, and tunes AI visibility so the
-assistant can find that business in the first place. Current suggested prices live on https://foundforai.com/services
-and in the site config. They are suggestions, pending review.
+Found For AI helps a business get found by AI, then put AI to work on
+one real task. Published starting prices live on
+https://foundforai.com/services. A written proposal confirms the exact
+fee inside a published range.
+
+### Free Live Build
+$0. 30 minutes, one task, built with you, and you keep it. Request it
+at https://foundforai.com/live-build. We reply by email within one
+business day and send times.
 
 ### Free AI Actions Audit
-One key journey, two assistants, a short report with screenshots and
+$0. One key journey, two assistants, a short report with screenshots and
 the top 3 fixes. Request it at https://foundforai.com/audit.
 Plain report by email within 3 business days. This does not book
 anything.
 
-### AI Actions Setup
-Consult or quote request, services and hours lookup, a customer
-confirmation step, inbox routing, and a re-test. Delivered in 7
-business days, with We Fix It Free for 60 days.
+### Step 1: Get found in AI
 
-### Monitoring + Visibility
-Monthly agent re-tests, follow-up help for quiet leads, AI visibility
-(AEO) tuning, and a plain monthly report.
+#### Monitoring + Visibility
+$199 to $399 per month. Monthly agent re-tests, follow-up help for
+quiet leads, AI visibility (AEO) tuning, and a plain monthly report.
 
-### AI Receptionist
+### Step 2: Put AI to work
+
+#### AI Actions Setup
+$1,500 to $2,500 one time. Consult or quote request, services and hours
+lookup, a customer confirmation step, inbox routing, and a re-test.
+Delivered in 7 business days, with We Fix It Free for 60 days.
+
+#### AI Receptionist
 Answers the business phone line when staff cannot. Talks with callers
 naturally, answers common questions such as hours and services, and
 books, reschedules, or routes callers into the tools the business
@@ -53,7 +62,12 @@ already uses. Found For AI sets it up and is the local first call for
 changes. $500 setup. Plans from $299 per month. A fit for phone-heavy
 local businesses such as dental and orthodontic offices, salons, auto
 repair, and HVAC. Details: https://foundforai.com/ai-receptionist
-Request a consult at https://foundforai.com/book-call.
+
+#### Workflow Setup
+From $1,500 one time. The task from a live build, such as quotes,
+follow-ups, bookings, review replies, or intake, set up in the tools
+the business already uses, tested, and handed over. Delivered in 7
+business days, with We Fix It Free for 60 days.
 
 ### Multi-location and agencies
 Custom scoping. Request a consult (email, not a calendar) at
@@ -98,9 +112,8 @@ delivered by email.
 - Facebook: https://facebook.com/foundforai
 - Instagram: https://instagram.com/foundforai
 
-## Partner
-Found For AI is part of the Fripse AI ecosystem. For automation, CRM
-workflows, or AI-powered internal tools, visit https://fripse.com
+## Parent company
+Found For AI is a brand of Fripse LLC.
 
 ## Key concepts we publish about
 - AI visibility and answer engine optimization (AEO)
@@ -111,7 +124,9 @@ workflows, or AI-powered internal tools, visit https://fripse.com
 - Schema markup and AI-readable content structure
 
 ## Primary pages
-- https://foundforai.com/ : Home. AI Actions for local businesses
+- https://foundforai.com/ : Home. Get found by AI, then put it to work.
+- https://foundforai.com/live-build : Free live build. 30 minutes, one
+  task, you keep it. $0.
 - https://foundforai.com/ai-actions : How AI Actions work
 - https://foundforai.com/dental : AI Actions for dentists and orthodontists
 - https://foundforai.com/visibility : AI visibility (AEO), merged from
@@ -119,8 +134,11 @@ workflows, or AI-powered internal tools, visit https://fripse.com
 - https://foundforai.com/audit : Free AI Actions Audit
 - https://foundforai.com/ai-receptionist : AI Receptionist. $500
   setup, plans from $299 per month. Found For AI sets it up.
-- https://foundforai.com/services : Audit, setup, monitoring,
-  AI Receptionist, and custom scoping
+- https://foundforai.com/services : Step 1 Monitoring + Visibility
+  ($199 to $399 per month). Step 2 Put AI to work: AI Actions Setup
+  ($1,500 to $2,500 one time), AI Receptionist ($500 setup, plans from
+  $299 per month), Workflow Setup (from $1,500 one time), and custom
+  scoping for multi-location and agencies.
 - https://foundforai.com/case-studies/salt-lake-orthodontist : October
   27, 2026 consult-request test. Practice not named.
 - https://foundforai.com/book-call : Request a consult by email. This

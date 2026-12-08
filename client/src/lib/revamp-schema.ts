@@ -18,6 +18,15 @@ export function faqPageSchema(id: string, faqs: { q: string; a: string }[]) {
 type PricingTier = (typeof pricingTiers)[number];
 
 function tierOffers(tier: PricingTier) {
+  if ('priceFloor' in tier && tier.priceFloor) {
+    return {
+      '@type': 'AggregateOffer',
+      lowPrice: String(tier.lowPrice),
+      priceCurrency: pricing.currency,
+      description: [tier.priceLabel, tier.cadenceLabel].filter(Boolean).join(' '),
+    };
+  }
+
   if ('plansFrom' in tier) {
     return [
       {

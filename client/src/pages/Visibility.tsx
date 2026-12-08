@@ -2,6 +2,7 @@ import { Link } from 'wouter';
 import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList } from '@/components/marketing/RevampBlocks';
 import { pricing } from '@/data/pricing';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema } from '@/lib/revamp-schema';
 
@@ -67,13 +68,18 @@ export default function Visibility() {
               AI visibility, also called AEO, is how assistants learn that you exist, what you do, and where you work. AI Actions is how they finish the job once they find you.
             </p>
             <div className="revamp-ctas">
-              <Link href="/audit" className="revamp-btn">
-                Get my free audit
+              <Link href={LIVE_BUILD_BOOKING_URL} className="revamp-btn">
+                {LIVE_BUILD_CTA_LABEL}
               </Link>
-              <Link href="/ai-actions" className="revamp-btn ghost">
-                See AI Actions
+              <Link href={AUDIT_PATH} className="revamp-btn ghost">
+                {AUDIT_CTA_LABEL}
               </Link>
             </div>
+            <p style={{ marginTop: 16 }}>
+              <Link href="/ai-actions" className="revamp-link">
+                See AI Actions →
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -134,8 +140,8 @@ export default function Visibility() {
 
         <FaqList items={faqs} />
         <CtaBand
-          title="Start with the action that matters."
-          body="The free audit shows whether an assistant can find you and whether it can send the request."
+          title="Start with one task, or see if assistants can find you."
+          body="Book a free live build, or get the free audit to see whether an assistant can find you and send the request."
         />
       </div>
     </PageLayout>
