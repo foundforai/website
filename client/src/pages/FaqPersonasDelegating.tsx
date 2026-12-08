@@ -1,5 +1,6 @@
 import PageLayout from '@/components/PageLayout';
 import { pricing } from '@/data/pricing';
+import { LIVE_BUILD_BOOKING_URL } from '@/data/site';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
@@ -8,7 +9,7 @@ import { breadcrumbList } from '@/lib/breadcrumb';
 const FAQS = [
   {
     q: "Why doesn't my business show up when I ask ChatGPT about it?",
-    a: "The most common reason: your website has no structured data — the machine-readable layer that tells AI tools what your business does, who you serve, and where you operate. Without it, AI tools have nothing clean to read and either skip you or surface something inaccurate. AI tools don't browse the way Google does — they pull from structured signals, off-site citations, and training data that may be a year or more out of date. If any of those three layers are missing, you're not in the conversation. The AI Visibility Fix from FoundForAI audits exactly where the gaps are and installs that structured layer in about a week.",
+    a: `The most common reason is that your website has no structured data. That layer tells AI tools what you do, who you serve, and where you operate. Without it, they have nothing clean to read. ${pricing.monitoring.name} is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}, and the first month covers those fixes. Nobody can promise an assistant will name you.`,
   },
   {
     q: "How do I get my business to show up in ChatGPT, Gemini, and Perplexity?",
@@ -28,7 +29,7 @@ const FAQS = [
   },
   {
     q: "What's the difference between AI SEO (AEO/GEO) and regular SEO, and do I need both?",
-    a: "Regular SEO optimizes for Google's ranked list of blue links — keywords, backlinks, page speed, the usual. AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization) optimize for AI tools that give one answer, not ten links. The mechanics are different: AI tools weight structured schema data, named entity clarity, and facts corroborated across multiple sources — and they down-weight promotional language, keyword-dense copy, and pages with no schema that rank fine on Google. You need both because they serve different traffic sources. But if you've never touched the AI side, that's the bigger gap right now — every competitor has been doing traditional SEO for fifteen years. The AI Visibility Fix handles the AEO/GEO layer specifically.",
+    a: `Regular SEO is for Google's list of links. AEO and GEO are for AI tools that give one answer instead of a list. They use structured data, a clear business name, and the same facts in more than one place. ${pricing.monitoring.name} is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}, and the first month covers the AI-side fixes. You can keep regular SEO too. Nobody can promise a recommendation.`,
   },
   {
     q: "How much should a small business owner expect to pay to get found in ChatGPT and other AI tools?",
@@ -36,19 +37,19 @@ const FAQS = [
   },
   {
     q: "My SEO guy says he's \"adding AI services\" — is that the same thing as hiring an AI visibility specialist?",
-    a: "Probably not, and it's worth asking him three specific questions before you assume it is. One: what structured data schema is he installing, and can he show you the JSON-LD on a page he's already done? Two: how does he verify the work — does he actually query ChatGPT, Gemini, Perplexity, and Claude before and after? Three: what's his approach to llms.txt and AI crawler access? If the answers are vague, he's adding \"AI\" to his pitch deck, not to his deliverable. A real AI visibility specialist treats it as its own discipline with its own verification. The AI Visibility Fix is built around exactly those three things.",
+    a: `Probably not. Ask what schema he installs and whether he can show the JSON-LD. Ask whether he queries ChatGPT, Gemini, Perplexity, and Claude before and after. Ask how he handles llms.txt and AI crawler access. Vague answers mean the work is not really there. ${pricing.monitoring.name} is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}, and the first month covers those fixes.`,
   },
   {
     q: "How long does it take before AI tools like ChatGPT actually start mentioning my business after the work is done?",
-    a: "Faster than people expect for some tools, slower for others. Perplexity and the live-search modes of ChatGPT and Gemini can pick up changes within days to a couple of weeks because they crawl in close to real time. Claude and the baseline (non-search) modes of ChatGPT rely more on training data updates and corroborated mentions across the web, so those can take 1–3 months to fully reflect the work. That's why the AI Visibility Fix carries a 60-day We Fix It Free guarantee — it's the realistic window for the slower tools to catch up, and it puts the risk on the provider, not on you.",
+    a: `Nobody can say when an assistant will mention you, or promise that it will. Some tools read a public page change sooner than others. ${pricing.monitoring.name} is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}. The first month covers the fixes, and later months re-test. If something we set up breaks within ${pricing.fixItFreeDays} days, we fix it free.`,
   },
   {
     q: "If I do nothing about AI search right now, am I going to lose customers to competitors who already did this?",
-    a: "You're in the situation where a chunk of high-intent buyers — people ready to spend money — are asking AI tools for a recommendation and getting two or three names. If you're not one of them, you never knew the lead existed. In FoundForAI's testing across service categories, the businesses that establish AI visibility early tend to hold it — AI tools weight what they already know, and that early-mover advantage compounds over time. It's not catastrophic yet because AI search is still a minority of total research traffic in most local categories, but the share climbs every quarter. The honest answer: you're not losing your business tomorrow, but every month you wait, the gap between you and the competitor who did this gets harder to close. The AI Visibility Fix is designed to close it in a week.",
+    a: `Some people ask an assistant for a business and get a short list of names. If you are not on the list, you never saw the question. Nobody can promise you will be named. Start with the free audit, or book a free live build at ${LIVE_BUILD_BOOKING_URL}.`,
   },
   {
     q: "Do I need to learn any of this to make it work, or can I just hand it off?",
-    a: "You can hand it off completely. The AI Visibility Fix is built for owner-operators who don't want to become AI marketing experts — they want it done so they can focus on running their business. FoundForAI needs three things from you: a 20-minute intake call (or short intake form) to document your services, service areas, and who you serve; website access or a coordination contact if you work with a web agency; and your Google Business Profile login. That's it. After onboarding, monitoring runs on FoundForAI's side and you get a monthly report showing what AI tools say about your business. You verify the output, not the work.",
+    a: `You can hand it off. It starts with a 20-minute intake call. ${pricing.monitoring.name} is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}, and the first month covers the fixes. We need your services, where you work, and who you serve, plus website access or a contact at your web agency. After that you get a plain monthly report. You check the report. You do not have to do the work.`,
   },
   {
     q: "What do I actually need to provide to get started — what's on me versus on you?",
