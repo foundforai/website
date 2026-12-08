@@ -1,6 +1,8 @@
-import { useRoute } from 'wouter';
 import { useEffect } from 'react';
+import { Link, useRoute } from 'wouter';
 import PageLayout from '@/components/PageLayout';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH } from '@/data/site';
 import { Badge } from '@/components/ui/badge';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { blogPostsBySlug } from '@/data/blog-posts';
@@ -119,7 +121,7 @@ export default function BlogPost() {
             </section>
           )}
 
-          {post.customCta ? (
+          {post.slug === 'goldsberry-orthodontics-ai-actions' && post.customCta ? (
             <div className="mt-16 p-8 md:p-10 bg-muted/50 border rounded-xl text-center">
               <h2 className="text-2xl md:text-3xl font-bold mb-4">{post.customCta.headline}</h2>
               <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto leading-relaxed">
@@ -139,7 +141,9 @@ export default function BlogPost() {
           ) : (
             <div className="mt-12 pt-8 border-t">
               <p className="text-sm text-muted-foreground">
-                Looking for AI automations? See <a href="https://fripse.com" target="_blank" rel="noopener" className="text-primary hover:underline" data-testid="link-fripse-blog">Fripse AI</a>.
+                <BookLiveBuildLink className="text-primary hover:underline" />
+                {' '}or{' '}
+                <Link href={AUDIT_PATH} className="text-primary hover:underline">{AUDIT_CTA_LABEL.toLowerCase()}</Link>.
               </p>
             </div>
           )}

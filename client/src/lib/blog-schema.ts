@@ -53,12 +53,6 @@ export function buildBlogPostingSchema(post: BlogPost): Record<string, unknown> 
       "name": m.name,
       "url": m.url,
     }));
-  } else if (post.hasMentions) {
-    schema.mentions = {
-      "@type": "Organization",
-      "name": "Fripse AI",
-      "url": "https://fripse.com",
-    };
   }
 
   return schema;

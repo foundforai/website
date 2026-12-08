@@ -1,6 +1,8 @@
 import { Link, useLocation } from 'wouter';
 import { useState } from 'react';
 import { RESOURCE_LINKS } from '@/data/revamp-copy';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const LINKS = [
   { href: '/ai-actions', label: 'AI Actions' },
@@ -57,9 +59,12 @@ export default function Navigation() {
           >
             About
           </Link>
-          <Link href="/audit" className="revamp-btn sm" data-testid="button-get-audit-header">
-            Get my free audit
+          <Link href={AUDIT_PATH} className="revamp-btn sm ghost site-nav-audit" data-testid="button-get-audit-header">
+            {AUDIT_CTA_LABEL}
           </Link>
+          <BookLiveBuildLink className="revamp-btn sm" testId="button-book-live-build-header">
+            {LIVE_BUILD_CTA_LABEL}
+          </BookLiveBuildLink>
         </nav>
 
         <div className="site-header-actions">
@@ -73,9 +78,9 @@ export default function Navigation() {
           >
             {open ? '✕' : '☰'}
           </button>
-          <Link href="/audit" className="revamp-btn sm site-header-audit" data-testid="button-get-audit-mobile">
-            Get my free audit
-          </Link>
+          <BookLiveBuildLink className="revamp-btn sm site-header-audit" testId="button-book-live-build-mobile">
+            {LIVE_BUILD_CTA_LABEL}
+          </BookLiveBuildLink>
         </div>
       </div>
 
@@ -93,6 +98,12 @@ export default function Navigation() {
             {link.label}
           </Link>
         ))}
+        <BookLiveBuildLink className="revamp-btn" onClick={() => setOpen(false)}>
+          {LIVE_BUILD_CTA_LABEL}
+        </BookLiveBuildLink>
+        <Link href={AUDIT_PATH} className="revamp-btn ghost" onClick={() => setOpen(false)}>
+          {AUDIT_CTA_LABEL}
+        </Link>
       </div>
     </header>
   );

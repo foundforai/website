@@ -38,7 +38,7 @@ export function buildRegistrationEmail(input: {
     `Withdraw workshop email consent: ${input.workshopWithdrawUrl}`,
     `Withdraw marketing consent: ${input.marketingWithdrawUrl}`,
     '',
-    'Found For AI and Fripse AI are sister companies. This message is about the workshop you chose.',
+    'Found For AI is a brand of Fripse LLC. This message is about the workshop you chose.',
   ]
     .filter((line) => line !== '')
     .join('\n');

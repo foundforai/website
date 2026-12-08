@@ -8,7 +8,7 @@
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir ../dist-ssr && node prerender.mjs",
     "preview": "vite preview",
     "check": "tsc && tsc -p tsconfig.community.json",
-    "test": "node --experimental-strip-types lib/community/community.test.ts && node --experimental-strip-types client/src/data/events.test.ts",
+    "test": "node --experimental-strip-types lib/community/community.test.ts && node --experimental-strip-types client/src/data/events.test.ts && node --experimental-strip-types client/src/data/offer.test.ts",
     "community:impact": "node --experimental-strip-types scripts/community-impact-summary.ts"
   },
   "dependencies": {

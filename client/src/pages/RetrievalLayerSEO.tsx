@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
 import { breadcrumbList } from '@/lib/breadcrumb';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const PUBLISHED_ISO = '2026-05-20T00:00:00-06:00';
 
@@ -260,12 +262,19 @@ export default function RetrievalLayerSEO() {
                 </p>
               </div>
 
-              <Link href="/audit">
-                <Button size="lg" className="font-semibold group" style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }} data-testid="button-rlseo-get-audit-cta">
-                  Get My Free Audit
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <BookLiveBuildLink>
+                  <Button size="lg" className="font-semibold group" style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }} data-testid="button-rlseo-live-build-cta">
+                    {LIVE_BUILD_CTA_LABEL}
+                    <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </BookLiveBuildLink>
+                <Link href={AUDIT_PATH}>
+                  <Button size="lg" variant="outline" className="font-semibold" data-testid="button-rlseo-get-audit-cta">
+                    {AUDIT_CTA_LABEL}
+                  </Button>
+                </Link>
+              </div>
 
               <div className="mt-8">
                 <h4 className="text-xl font-bold mb-3">What you get in the free scorecard</h4>

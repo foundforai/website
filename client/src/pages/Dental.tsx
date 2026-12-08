@@ -1,6 +1,8 @@
 import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList, ProofSection, SampleReport } from '@/components/marketing/RevampBlocks';
 import { HOME_FAQS } from '@/data/revamp-copy';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema } from '@/lib/revamp-schema';
 
@@ -52,6 +54,9 @@ export default function Dental() {
                 <a href="/audit?vertical=dental" className="revamp-btn">
                   Get my free dental audit
                 </a>
+                <BookLiveBuildLink className="revamp-btn ghost">
+                  {LIVE_BUILD_CTA_LABEL}
+                </BookLiveBuildLink>
               </div>
               <ul className="revamp-ticks">
                 <li>No clinical data collected</li>
@@ -99,6 +104,9 @@ export default function Dental() {
           title="Get your free dental audit."
           body="We'll have AI assistants try to request a visit at your practice and show you exactly what happens."
           href="/audit?vertical=dental"
+          label="Get my free dental audit"
+          secondaryHref={LIVE_BUILD_BOOKING_URL}
+          secondaryLabel={LIVE_BUILD_CTA_LABEL}
         />
 
         <FaqList items={HOME_FAQS} />

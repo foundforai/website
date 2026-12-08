@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import { SiX } from 'react-icons/si';
+import { PARENT_BRAND_LINE } from '@/data/site';
 
 export default function Footer() {
   return (
@@ -8,7 +9,8 @@ export default function Footer() {
       <div className="site-footer-inner">
         <div>
           <img src="/found-for-ai-logo.png" alt="Found For AI" />
-          <p>AI Actions for local businesses. Salt Lake City, Utah.</p>
+          <p>Get found by AI. Put AI to work. Salt Lake City, Utah.</p>
+          <p>{PARENT_BRAND_LINE}</p>
         </div>
         <nav className="site-footer-links" aria-label="Footer">
           <a href="mailto:support@foundforai.com" data-testid="link-email">

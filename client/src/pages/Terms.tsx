@@ -1,5 +1,6 @@
 import PageLayout from '@/components/PageLayout';
 import { breadcrumbList } from '@/lib/breadcrumb';
+import { PARENT_BRAND_LINE } from '@/data/site';
 
 const EFFECTIVE_DATE = 'August 27, 2026';
 
@@ -40,7 +41,7 @@ export default function Terms() {
                 These Terms of Service ("Terms") govern your access to and use of the website
                 {' '}<a href="https://foundforai.com" className="text-primary hover:underline">https://foundforai.com</a>{' '}
                 and the consulting and software services offered by Found For AI ("Found For AI", "we",
-                "us", or "our"). By accessing the site or engaging our services, you agree to be bound by
+                "us", or "our"). {PARENT_BRAND_LINE} By accessing the site or engaging our services, you agree to be bound by
                 these Terms. If you do not agree, do not use the site or services.
               </p>
             </section>

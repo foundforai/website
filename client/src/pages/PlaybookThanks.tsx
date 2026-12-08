@@ -2,6 +2,9 @@ import PageLayout from '@/components/PageLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Download, ArrowRight } from 'lucide-react';
+import { pricing } from '@/data/pricing';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 export default function PlaybookThanks() {
   return (
@@ -47,19 +50,26 @@ export default function PlaybookThanks() {
               The playbook is a diagnostic. When most small business owners score themselves honestly, they can't confidently check off 8 to 12 of the 20 items. The gaps are almost always in the same three places: structured data, entity consistency, and AI crawl configuration. Technical stuff most websites were never built with.
             </p>
             <p className="text-muted-foreground mb-8">
-              If that sounds like you and you don't want to learn how to fix it yourself, we built the AI Visibility Fix for exactly that situation. One flat fee. We do the work. Seven business days. Full audit report and a walkthrough video of everything we changed.
+              If that sounds like you and you don't want to learn how to fix it yourself, {pricing.monitoring.name} is {pricing.monitoring.priceLabel} {pricing.monitoring.cadenceLabel}. It covers visibility tuning, monthly re-tests, and a plain report.
             </p>
 
-            <a href="https://foundforai.com/book-call" data-testid="link-playbook-thanks-book-call">
-              <Button
-                size="lg"
-                className="font-semibold group"
-                style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }}
-              >
-                Request a consult
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </a>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <BookLiveBuildLink testId="link-playbook-thanks-book-call">
+                <Button
+                  size="lg"
+                  className="font-semibold group"
+                  style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }}
+                >
+                  {LIVE_BUILD_CTA_LABEL}
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </BookLiveBuildLink>
+              <a href={AUDIT_PATH}>
+                <Button size="lg" variant="outline" className="font-semibold">
+                  {AUDIT_CTA_LABEL}
+                </Button>
+              </a>
+            </div>
 
             <p className="text-sm text-muted-foreground mt-6">
               Or{' '}
@@ -68,7 +78,7 @@ export default function PlaybookThanks() {
                 className="underline hover:text-foreground transition-colors"
                 data-testid="link-playbook-thanks-services"
               >
-                see what's included in the AI Visibility Fix →
+                see the published prices →
               </a>
             </p>
           </div>

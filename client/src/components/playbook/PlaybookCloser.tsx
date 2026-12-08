@@ -1,4 +1,7 @@
 import { ArrowRight } from 'lucide-react';
+import { pricing } from '@/data/pricing';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 const SEVEN_DAY_STEPS = [
   'Install and validate the correct structured data across your site (schema markup, JSON-LD).',
@@ -22,8 +25,8 @@ export default function PlaybookCloser() {
           className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 mb-5"
           style={{ fontFamily: "'Montserrat', sans-serif", letterSpacing: '-0.02em' }}
         >
-          That’s exactly what we built the{' '}
-          <span style={{ color: '#0F5FDB' }}>AI Visibility Fix</span> for.
+          That is the visibility work in{' '}
+          <span style={{ color: '#0F5FDB' }}>{pricing.monitoring.name}</span>.
         </h2>
 
         <p className="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed mb-3">
@@ -59,8 +62,7 @@ export default function PlaybookCloser() {
               What it costs
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              One flat fee. No retainer. No monthly SEO contract. We do the
-              work once, hand it off, and you own the result.
+              {pricing.monitoring.priceLabel} {pricing.monitoring.cadenceLabel}. It covers visibility tuning, monthly re-tests, and a plain report. Multi-location work is scoped separately.
             </p>
           </div>
         </div>
@@ -69,7 +71,7 @@ export default function PlaybookCloser() {
           className="text-base font-bold text-slate-900 dark:text-slate-100 mb-4"
           style={{ fontFamily: "'Montserrat', sans-serif" }}
         >
-          What we do in seven business days
+          What the visibility work covers
         </h3>
         <ol className="space-y-3 mb-10">
           {SEVEN_DAY_STEPS.map((step, i) => (
@@ -91,28 +93,34 @@ export default function PlaybookCloser() {
         <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
           <div className="flex-1">
             <div className="text-xs font-semibold tracking-[0.2em] uppercase text-slate-400 mb-1">
-              15 minutes · no pitch
+              Free. 30 minutes. You keep what we build.
             </div>
             <div
               className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mb-1"
               style={{ fontFamily: "'Montserrat', sans-serif" }}
             >
-              The fastest way to know if it’s right for you is to talk.
+              Start with one task, or see what assistants find.
             </div>
             <div className="text-sm text-slate-600 dark:text-slate-300">
-              We look at your site, tell you what we’d fix and what we wouldn’t,
-              and you decide.
+              A live build is one task, built with you. The audit shows where an assistant gets stuck.
             </div>
           </div>
-          <a
-            href="/book-call"
-            className="shrink-0 inline-flex items-center justify-center gap-2 text-white font-semibold px-5 py-3.5 rounded-xl text-sm sm:text-base transition hover:opacity-90 whitespace-nowrap"
-            style={{ backgroundColor: '#0F5FDB' }}
-            data-testid="playbook-closer-cta"
-          >
-            Book your 15-minute call
-            <ArrowRight className="h-4 w-4" />
-          </a>
+          <div className="flex flex-col gap-2">
+            <BookLiveBuildLink
+              className="shrink-0 inline-flex items-center justify-center gap-2 text-white font-semibold px-5 py-3.5 rounded-xl text-sm sm:text-base transition hover:opacity-90 whitespace-nowrap"
+              style={{ backgroundColor: '#0F5FDB' }}
+              testId="playbook-closer-cta"
+            >
+              {LIVE_BUILD_CTA_LABEL}
+              <ArrowRight className="h-4 w-4" />
+            </BookLiveBuildLink>
+            <a
+              href={AUDIT_PATH}
+              className="shrink-0 inline-flex items-center justify-center font-semibold px-5 py-3 rounded-xl text-sm border border-slate-200"
+            >
+              {AUDIT_CTA_LABEL}
+            </a>
+          </div>
         </div>
       </div>
     </section>

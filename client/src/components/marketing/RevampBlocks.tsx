@@ -1,6 +1,8 @@
 import { Link } from 'wouter';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
 import { guaranteeLine, pricing } from '@/data/pricing';
 import { PROOF_BODY } from '@/data/revamp-copy';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_BOOKING_URL, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 
 export function SampleReport() {
   return (
@@ -102,13 +104,17 @@ export function ProofSection({ title }: { title: string }) {
 export function CtaBand({
   title,
   body,
-  href = '/audit',
-  label = 'Get my free audit',
+  href = LIVE_BUILD_BOOKING_URL,
+  label = LIVE_BUILD_CTA_LABEL,
+  secondaryHref = AUDIT_PATH,
+  secondaryLabel = AUDIT_CTA_LABEL,
 }: {
   title: string;
   body: string;
   href?: string;
   label?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
 }) {
   return (
     <section className="revamp-band-wrap">
@@ -119,9 +125,22 @@ export function CtaBand({
             <p>{body}</p>
           </div>
           <div className="revamp-band-action">
-            <Link href={href} className="revamp-btn">
-              {label}
-            </Link>
+            {href === LIVE_BUILD_BOOKING_URL ? (
+              <BookLiveBuildLink className="revamp-btn">{label}</BookLiveBuildLink>
+            ) : (
+              <Link href={href} className="revamp-btn">
+                {label}
+              </Link>
+            )}
+            {secondaryLabel ? (
+              secondaryHref === LIVE_BUILD_BOOKING_URL ? (
+                <BookLiveBuildLink className="revamp-btn ghost">{secondaryLabel}</BookLiveBuildLink>
+              ) : (
+                <Link href={secondaryHref} className="revamp-btn ghost">
+                  {secondaryLabel}
+                </Link>
+              )
+            ) : null}
           </div>
         </div>
       </div>
@@ -129,93 +148,96 @@ export function CtaBand({
   );
 }
 
-export function TierGrid() {
+function TierCard({
+  name,
+  price,
+  cadence,
+  items,
+  moreHref,
+  moreLabel,
+}: {
+  name: string;
+  price: string;
+  cadence?: string;
+  items: readonly string[];
+  moreHref?: string;
+  moreLabel?: string;
+}) {
   return (
-    <section className="revamp-section alt" id="tiers">
-      <div className="revamp-wrap">
-        <h2>Simple ways to start</h2>
-        <p className="revamp-sub">Start free. Add setup, monitoring, or an AI Receptionist when it makes sense.</p>
-        <div className="revamp-tiers">
-          <article className="revamp-tier featured">
-            <h3>{pricing.audit.name}</h3>
-            <div className="revamp-price">{pricing.audit.priceLabel}</div>
-            <ul>
-              {pricing.audit.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <Link href="/audit" className="revamp-btn">
-              Get my free audit
-            </Link>
-          </article>
-          <article className="revamp-tier">
-            <h3>{pricing.setup.name}</h3>
-            <div className="revamp-price">
-              {pricing.setup.priceLabel} <small>{pricing.setup.cadenceLabel}</small>
-            </div>
-            <ul>
-              {pricing.setup.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <Link href="/audit" className="revamp-btn ghost">
-              Start with the audit
-            </Link>
-          </article>
-          <article className="revamp-tier">
-            <h3>{pricing.monitoring.name}</h3>
-            <div className="revamp-price">
-              {pricing.monitoring.priceLabel} <small>{pricing.monitoring.cadenceLabel}</small>
-            </div>
-            <ul>
-              {pricing.monitoring.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <Link href="/audit" className="revamp-btn ghost">
-              Start with the audit
-            </Link>
-          </article>
-        </div>
-        <p className="revamp-note">{guaranteeLine()}</p>
-        <ReceptionistOffer />
+    <article className="revamp-tier">
+      <h3>{name}</h3>
+      <div className="revamp-price">
+        {price} {cadence ? <small>{cadence}</small> : null}
       </div>
-    </section>
+      <ul>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <BookLiveBuildLink className="revamp-btn" />
+      {moreHref && moreLabel ? (
+        <p className="revamp-offer-more">
+          <Link href={moreHref} className="revamp-link">
+            {moreLabel}
+          </Link>
+        </p>
+      ) : null}
+    </article>
   );
 }
 
-export function ReceptionistOffer() {
-  const offer = pricing.receptionist;
+export function TierGrid() {
+  const receptionist = pricing.receptionist;
   return (
-    <article className="revamp-offer" id="ai-receptionist" data-testid="card-ai-receptionist">
-      <div>
-        <h3>{offer.name}</h3>
-        <ul>
-          {offer.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <p className="revamp-offer-fit">
-          A fit for phone-heavy local businesses such as dental and orthodontic offices, salons, auto repair, and HVAC.
+    <section className="revamp-section alt" id="tiers">
+      <div className="revamp-wrap">
+        <h2>Step 1: get found. Step 2: put AI to work.</h2>
+        <p className="revamp-sub">
+          Most owners feel step 2 first, on a free live build. Add step 1 when you want people to find you. The free audit stays open either way.
+        </p>
+
+        <p className="revamp-step-label">Step 1: Get found in AI</p>
+        <div className="revamp-tiers solo">
+          <TierCard
+            name={pricing.monitoring.name}
+            price={pricing.monitoring.priceLabel}
+            cadence={pricing.monitoring.cadenceLabel}
+            items={pricing.monitoring.items}
+          />
+        </div>
+
+        <p className="revamp-step-label">Step 2: Put AI to work</p>
+        <div className="revamp-tiers">
+          <TierCard
+            name={pricing.setup.name}
+            price={pricing.setup.priceLabel}
+            cadence={pricing.setup.cadenceLabel}
+            items={pricing.setup.items}
+          />
+          <TierCard
+            name={receptionist.name}
+            price={`$${receptionist.lowPrice} setup`}
+            cadence={`plans from $${receptionist.plansFrom}/mo`}
+            items={receptionist.items}
+            moreHref="/ai-receptionist"
+            moreLabel="See AI Receptionist →"
+          />
+          <TierCard
+            name={pricing.workflow.name}
+            price={pricing.workflow.priceLabel}
+            cadence={pricing.workflow.cadenceLabel}
+            items={pricing.workflow.items}
+          />
+        </div>
+        <p className="revamp-note">{guaranteeLine()}</p>
+        <p className="revamp-note">
+          <Link href={AUDIT_PATH} className="revamp-link">
+            {AUDIT_CTA_LABEL}
+          </Link>
+          {' '}if you want to see what assistants find first.
         </p>
       </div>
-      <div>
-        <div className="revamp-price">
-          ${offer.lowPrice} <small>setup</small>
-        </div>
-        <p>{offer.cadenceLabel.charAt(0).toUpperCase() + offer.cadenceLabel.slice(1)}</p>
-        <div className="revamp-ctas">
-          <Link href="/book-call" className="revamp-btn">
-            Request a consult
-          </Link>
-        </div>
-        <p className="revamp-offer-more">
-          <Link href="/ai-receptionist" className="revamp-link">
-            See AI Receptionist →
-          </Link>
-        </p>
-      </div>
-    </article>
+    </section>
   );
 }
 

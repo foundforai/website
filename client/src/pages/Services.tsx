@@ -3,6 +3,8 @@ import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList, TierGrid } from '@/components/marketing/RevampBlocks';
 import { HOME_FAQS } from '@/data/revamp-copy';
 import { pricing } from '@/data/pricing';
+import BookLiveBuildLink from '@/components/BookLiveBuildLink';
+import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { breadcrumbList } from '@/lib/breadcrumb';
 import { faqPageSchema, tierServiceSchemas } from '@/lib/revamp-schema';
 
@@ -20,8 +22,8 @@ const schemas = [
 export default function Services() {
   return (
     <PageLayout
-      title="AI Actions, visibility, and AI Receptionist | Found For AI"
-      description={`Start with a free AI Actions Audit. Setup is ${pricing.setup.priceLabel} ${pricing.setup.cadenceLabel}. Monitoring and visibility is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}. AI Receptionist is ${pricing.receptionist.priceLabel}, ${pricing.receptionist.cadenceLabel}. Multi-location and agencies are custom.`}
+      title="Get found in AI, then put AI to work | Found For AI"
+      description={`Step 1, Monitoring + Visibility, is ${pricing.monitoring.priceLabel} ${pricing.monitoring.cadenceLabel}. Step 2, Put AI to work: AI Actions Setup ${pricing.setup.priceLabel} ${pricing.setup.cadenceLabel}, AI Receptionist ${pricing.receptionist.priceLabel} with ${pricing.receptionist.cadenceLabel}, and Workflow Setup ${pricing.workflow.priceLabel} ${pricing.workflow.cadenceLabel}.`}
       canonical={PAGE}
       schemas={schemas}
     >
@@ -29,16 +31,16 @@ export default function Services() {
         <section className="revamp-hero">
           <div className="revamp-wrap" style={{ maxWidth: 800 }}>
             <span className="revamp-eyebrow">Services</span>
-            <h1>Start free. Add the rest when it helps.</h1>
+            <h1>Step 1: get found. Step 2: put AI to work.</h1>
             <p className="revamp-lead">
-              A free audit, a one-time AI Actions setup, monthly monitoring with visibility, and an AI Receptionist for the phone. Larger footprints are scoped on their own.
+              Monitoring and visibility is how assistants find you. AI Actions, an AI Receptionist, and workflow setup are how the work gets done. Start with a free live build, or get the free audit.
             </p>
             <div className="revamp-ctas">
-              <Link href="/audit" className="revamp-btn">
-                Get my free audit
-              </Link>
-              <Link href="/book-call" className="revamp-btn ghost">
-                Request a consult
+              <BookLiveBuildLink className="revamp-btn">
+                {LIVE_BUILD_CTA_LABEL}
+              </BookLiveBuildLink>
+              <Link href={AUDIT_PATH} className="revamp-btn ghost">
+                {AUDIT_CTA_LABEL}
               </Link>
             </div>
           </div>
@@ -95,6 +97,10 @@ export default function Services() {
                 Read how AI Actions work →
               </Link>
             </p>
+            <h2 style={{ marginTop: 36 }}>Workflow Setup</h2>
+            <p>
+              Workflow Setup takes the task from your live build, such as quotes, follow-ups, bookings, review replies, or intake forms, and sets it up in the tools you already use. {pricing.workflow.priceLabel} {pricing.workflow.cadenceLabel}. Delivered in {pricing.deliveryBusinessDays} business days, with We Fix It Free for {pricing.fixItFreeDays} days.
+            </p>
             <h2 style={{ marginTop: 36 }}>AI Receptionist</h2>
             <p>
               AI Receptionist answers your phone line when staff can't. It talks with callers naturally, answers common questions such as hours and services, and books, reschedules, or routes callers into the tools you already use. {pricing.receptionist.priceLabel}, {pricing.receptionist.cadenceLabel}. Found For AI sets it up and is the local first call for changes.
@@ -112,8 +118,8 @@ export default function Services() {
 
         <FaqList items={HOME_FAQS} />
         <CtaBand
-          title="Ready to see your report?"
-          body="Free, plain, and focused on the one action that matters most to you."
+          title="Start with one task."
+          body="Book a free live build, or get the free audit to see what assistants find."
         />
       </div>
     </PageLayout>

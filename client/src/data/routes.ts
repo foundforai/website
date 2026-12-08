@@ -25,7 +25,7 @@ const STATIC_DEFAULT_LASTMOD = '2026-05-04';
 const REVAMP_LASTMOD = '2026-10-27';
 
 const STATIC_ROUTES: RouteEntry[] = [
-  { path: '/', prerender: true, sitemap: true, priority: 1.0, changefreq: 'weekly', lastmod: '2026-11-26' },
+  { path: '/', prerender: true, sitemap: true, priority: 1.0, changefreq: 'weekly', lastmod: '2026-12-08' },
   { path: '/ai-actions', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-26' },
   { path: '/ai-receptionist', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-26' },
   { path: '/dental', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: REVAMP_LASTMOD },
@@ -35,7 +35,8 @@ const STATIC_ROUTES: RouteEntry[] = [
   { path: '/scorecard', prerender: false, sitemap: false },
   { path: '/agentic-web-assessment', prerender: true, sitemap: true, priority: 0.8, changefreq: 'monthly', lastmod: REVAMP_LASTMOD },
   { path: '/scorecard/results', prerender: false, sitemap: false },
-  { path: '/services', prerender: true, sitemap: true, priority: 0.8, changefreq: 'monthly', lastmod: '2026-11-26' },
+  { path: '/services', prerender: true, sitemap: true, priority: 0.8, changefreq: 'monthly', lastmod: '2026-12-08' },
+  { path: '/live-build', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-08' },
   { path: '/playbook', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: STATIC_DEFAULT_LASTMOD },
   { path: '/playbook/access', prerender: true, sitemap: false },
   { path: '/playbook/thanks', prerender: true, sitemap: false },
@@ -45,8 +46,8 @@ const STATIC_ROUTES: RouteEntry[] = [
   { path: '/what-is-found-for-ai', prerender: true, sitemap: true, priority: 0.8, changefreq: 'monthly', lastmod: REVAMP_LASTMOD },
   { path: '/ai-search-visibility', prerender: false, sitemap: false },
   { path: '/insights', prerender: false, sitemap: false },
-  { path: '/about', prerender: true, sitemap: true, priority: 0.7, changefreq: 'monthly', lastmod: '2026-11-23' },
-  { path: '/community', prerender: true, sitemap: true, priority: 0.7, changefreq: 'monthly', lastmod: '2026-11-24' },
+  { path: '/about', prerender: true, sitemap: true, priority: 0.7, changefreq: 'monthly', lastmod: '2026-12-08' },
+  { path: '/community', prerender: true, sitemap: true, priority: 0.7, changefreq: 'monthly', lastmod: '2026-12-08' },
   { path: '/community/unsubscribe', prerender: true, sitemap: false, lastmod: '2026-11-24' },
   { path: '/admin/community', prerender: true, sitemap: false, lastmod: '2026-11-24' },
   { path: '/contact', prerender: true, sitemap: true, priority: 0.7, changefreq: 'monthly', lastmod: STATIC_DEFAULT_LASTMOD },
@@ -61,10 +62,10 @@ const STATIC_ROUTES: RouteEntry[] = [
   { path: '/events/ai-visibility-workshop-june-2026', prerender: true, sitemap: true, priority: 0.7, changefreq: 'monthly', lastmod: '2026-11-23' },
   { path: '/media', prerender: true, sitemap: true, priority: 0.6, changefreq: 'monthly', lastmod: STATIC_DEFAULT_LASTMOD },
   { path: '/media/small-lake-city-podcast', prerender: true, sitemap: true, priority: 0.6, changefreq: 'monthly', lastmod: STATIC_DEFAULT_LASTMOD },
-  { path: '/privacy', prerender: true, sitemap: true, priority: 0.3, changefreq: 'yearly', lastmod: '2026-05-11' },
-  { path: '/terms', prerender: true, sitemap: true, priority: 0.3, changefreq: 'yearly', lastmod: '2026-05-11' },
+  { path: '/privacy', prerender: true, sitemap: true, priority: 0.3, changefreq: 'yearly', lastmod: '2026-12-08' },
+  { path: '/terms', prerender: true, sitemap: true, priority: 0.3, changefreq: 'yearly', lastmod: '2026-12-08' },
   { path: '/sms', prerender: false, sitemap: false },
-  { path: '/refund-policy', prerender: true, sitemap: true, priority: 0.3, changefreq: 'yearly', lastmod: '2026-05-19' },
+  { path: '/refund-policy', prerender: true, sitemap: true, priority: 0.3, changefreq: 'yearly', lastmod: '2026-12-08' },
   // Standalone HTML pages (already static — not prerendered, but included in sitemap where appropriate)
   { path: '/ai-visibility', prerender: false, sitemap: false },
   { path: '/fix-plan', prerender: false, sitemap: false },

@@ -15,6 +15,7 @@ import WhatIsFoundForAI from "@/pages/WhatIsFoundForAI";
 import AEO from "@/pages/AEO";
 import Audit from "@/pages/Audit";
 import Services from "@/pages/Services";
+import LiveBuild from "@/pages/LiveBuild";
 import AiActions from "@/pages/AiActions";
 import Dental from "@/pages/Dental";
 import Visibility from "@/pages/Visibility";
@@ -75,6 +76,7 @@ function AppRouter() {
         <Route path="/aeo" component={AEO} />
         <Route path="/audit" component={Audit} />
         <Route path="/services" component={Services} />
+        <Route path="/live-build" component={LiveBuild} />
         <Route path="/book-call" component={BookCall} />
         <Route path="/about" component={About} />
         <Route path="/contact" component={Contact} />
