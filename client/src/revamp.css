@@ -832,6 +832,17 @@ html {
   max-width: 760px;
 }
 
+.revamp-prose h2 {
+  margin-top: 40px;
+}
+
+.revamp-prose h3 {
+  margin: 28px 0 10px;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
 .revamp-prose p + p,
 .revamp-stack > * + * {
   margin-top: 16px;

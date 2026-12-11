@@ -97,6 +97,11 @@ export default function Services() {
                 Read how AI Actions work →
               </Link>
             </p>
+            <p style={{ marginTop: 12 }}>
+              <Link href="/case-studies/loxxie-hair-chatgpt" className="revamp-link">
+                Case study: Loxxie Hair in ChatGPT →
+              </Link>
+            </p>
             <h2 style={{ marginTop: 36 }}>Workflow Setup</h2>
             <p>
               Workflow Setup takes the task from your live build, such as quotes, follow-ups, bookings, review replies, or intake forms, and sets it up in the tools you already use. {pricing.workflow.priceLabel} {pricing.workflow.cadenceLabel}. Delivered in {pricing.deliveryBusinessDays} business days, with We Fix It Free for {pricing.fixItFreeDays} days.

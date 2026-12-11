@@ -20,6 +20,8 @@ import AiActions from "@/pages/AiActions";
 import Dental from "@/pages/Dental";
 import Visibility from "@/pages/Visibility";
 import AiReceptionist from "@/pages/AiReceptionist";
+import CaseStudiesIndex from "@/pages/CaseStudiesIndex";
+import LoxxieCaseStudy from "@/pages/LoxxieCaseStudy";
 import SaltLakeCaseStudy from "@/pages/SaltLakeCaseStudy";
 import BookCall from "@/pages/BookCall";
 import About from "@/pages/About";
@@ -64,6 +66,8 @@ function AppRouter() {
         <Route path="/dental" component={Dental} />
         <Route path="/visibility" component={Visibility} />
         <Route path="/ai-receptionist" component={AiReceptionist} />
+        <Route path="/case-studies" component={CaseStudiesIndex} />
+        <Route path="/case-studies/loxxie-hair-chatgpt" component={LoxxieCaseStudy} />
         <Route path="/case-studies/salt-lake-orthodontist" component={SaltLakeCaseStudy} />
         <Route path="/scorecard/results">{() => <Redirect to="/audit" />}</Route>
         <Route path="/scorecard">{() => <Redirect to="/audit" />}</Route>

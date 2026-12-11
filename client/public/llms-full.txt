@@ -349,6 +349,8 @@ discovery.
 - https://foundforai.com/ai-receptionist : AI Receptionist for the phone line
 - https://foundforai.com/audit : Free AI Actions Audit
 - https://foundforai.com/services : Published prices. Step 1 Monitoring + Visibility ($199 to $399 per month). Step 2 AI Actions Setup ($1,500 to $2,500), AI Receptionist ($500 setup, plans from $299 per month), Workflow Setup (from $1,500).
+- https://foundforai.com/case-studies : Published case studies.
+- https://foundforai.com/case-studies/loxxie-hair-chatgpt : Loxxie Hair ChatGPT Business Agent, launched December 11, 2026, connected to 292 Shopify product offers.
 - https://foundforai.com/case-studies/salt-lake-orthodontist : Oct 27, 2026 test
 - https://foundforai.com/book-call : Request a consult by email. No calendar.
 - https://foundforai.com/agentic-web-assessment : 3-minute self check

@@ -64,6 +64,30 @@ export default function BlogIndex() {
             </p>
           </div>
 
+          <article className="mb-12 bg-card rounded-xl border border-border p-8 md:p-10">
+            <Badge className="bg-[#0F5FDB] text-white hover:bg-[#0D4FC4] border-0 mb-4">
+              Case study
+            </Badge>
+            <h2 className="text-[1.75rem] font-bold mb-4">
+              <Link href="/case-studies/loxxie-hair-chatgpt" className="hover:text-[#0F5FDB]">
+                How Found For AI Brought Loxxie Hair Into ChatGPT Using OpenAI's Business Hub
+              </Link>
+            </h2>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
+              How Found For AI helped Loxxie Hair, a hair extension brand in Salt Lake City, Utah, sell and help customers inside ChatGPT.
+            </p>
+            <div className="flex flex-wrap items-center gap-6">
+              <Link href="/case-studies/loxxie-hair-chatgpt" className="inline-flex items-center text-[#0F5FDB] font-semibold gap-2">
+                <span>Read the case study</span>
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+              <Link href="/case-studies" className="inline-flex items-center text-[#0F5FDB] font-semibold gap-2">
+                <span>All case studies</span>
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </div>
+          </article>
+
           {/* Featured Post */}
           <Link href={`/blog/${featuredPost.slug}`} data-testid={`link-featured-${featuredPost.slug}`}>
             <article
