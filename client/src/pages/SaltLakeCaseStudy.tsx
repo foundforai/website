@@ -65,6 +65,11 @@ export default function SaltLakeCaseStudy() {
                   Back to AI Actions for dental →
                 </Link>
               </p>
+              <p>
+                <Link href="/case-studies" className="revamp-link">
+                  All case studies →
+                </Link>
+              </p>
             </div>
             <ProofChat />
           </div>

@@ -105,6 +105,11 @@ export default function AiActions() {
                 AI Receptionist answers the phone when staff cannot →
               </Link>
             </p>
+            <p style={{ marginTop: 12 }}>
+              <Link href="/case-studies/loxxie-hair-chatgpt" className="revamp-link">
+                Case study: Loxxie Hair in ChatGPT →
+              </Link>
+            </p>
           </div>
         </section>
 
