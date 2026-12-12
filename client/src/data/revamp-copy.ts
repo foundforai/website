@@ -43,6 +43,7 @@ export const AUDIT_ACTIONS = [
 export const RESOURCE_LINKS = [
   { href: '/playbook', label: 'Playbook' },
   { href: '/tools', label: 'Tools' },
+  { href: '/case-studies', label: 'Case studies' },
   { href: '/blog', label: 'Blog' },
   { href: '/aeo', label: 'What is AEO' },
   { href: '/what-is-ai-seo', label: 'What is AI SEO' },

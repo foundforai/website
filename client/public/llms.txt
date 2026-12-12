@@ -139,6 +139,10 @@ Found For AI is a brand of Fripse LLC.
   ($1,500 to $2,500 one time), AI Receptionist ($500 setup, plans from
   $299 per month), Workflow Setup (from $1,500 one time), and custom
   scoping for multi-location and agencies.
+- https://foundforai.com/case-studies : Published case studies.
+- https://foundforai.com/case-studies/loxxie-hair-chatgpt : Loxxie
+  Hair ChatGPT Business Agent, launched December 11, 2026, connected
+  to 292 Shopify product offers.
 - https://foundforai.com/case-studies/salt-lake-orthodontist : October
   27, 2026 consult-request test. Practice not named.
 - https://foundforai.com/book-call : Request a consult by email. This

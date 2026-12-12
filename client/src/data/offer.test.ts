@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { pricing } from './pricing.ts';
 import { LIVE_BUILD_BOOKING_URL, PARENT_BRAND_LINE } from './site.ts';
+import { escapeJsonLd } from '../lib/ssr-head.ts';
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -33,6 +34,29 @@ const tests: Array<[string, () => void]> = [
   }],
   ['live build route is prerendered and in the sitemap list', () => {
     assert(routes.includes("path: '/live-build', prerender: true, sitemap: true"), 'route entry missing');
+  }],
+  ['loxxie case study is prerendered, in the sitemap, and stays public-only', () => {
+    assert(routes.includes("path: '/case-studies', prerender: true, sitemap: true"), 'case studies index missing');
+    assert(
+      routes.includes("path: '/case-studies/loxxie-hair-chatgpt', prerender: true, sitemap: true"),
+      'loxxie route missing',
+    );
+    const page = readFileSync(new URL('../pages/LoxxieCaseStudy.tsx', import.meta.url), 'utf8');
+    assert(page.includes('Try Loxxie Hair in ChatGPT'), 'button label missing');
+    assert(page.includes('className="revamp-btn"'), 'button style missing');
+    assert(page.includes('https://chatgpt.com/b/loxxie-hair'), 'agent url missing');
+    assert(page.includes('target="_blank"'), 'new tab missing');
+    assert(page.includes('rel="noopener noreferrer"'), 'rel missing');
+    assert(page.includes('292'), 'offer count missing');
+    assert(!page.includes('\u2014') && !page.includes('\u2013'), 'dash in case study copy');
+    assert(!/openworks/i.test(page), 'OpenWorks mentioned');
+    assert(!/tesla/i.test(page), 'past employer mentioned');
+    assert(!/partnership/i.test(page), 'partnership mentioned');
+    assert(!/kellie|kevin/i.test(page), 'internal name mentioned');
+    assert(!page.includes('fact-check') && !page.includes('SEO and publishing'), 'internal notes on page');
+    assert(!/tel:|\(\d{3}\)|\d{3}[-.]\d{3}[-.]\d{4}/.test(page), 'phone number');
+    const escaped = escapeJsonLd('<script></script>');
+    assert(!escaped.includes('<') && escaped.includes('\\u003c'), 'json-ld escape failed');
   }],
   ['blog no longer promotes Fripse, and the Goldsberry post is intact', () => {
     assert(!/fripse/i.test(blog), 'blog-posts.ts still mentions Fripse');
