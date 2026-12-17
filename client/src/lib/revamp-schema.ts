@@ -69,7 +69,7 @@ export function serviceSchema(pageUrl: string, tier: PricingTier) {
     description: `${tier.name}. ${priceBits}. ${tier.items.join('. ')}.`,
     serviceType: tier.name,
     provider: { '@id': 'https://foundforai.com/#org' },
-    areaServed: { '@type': 'Country', name: 'United States' },
+    areaServed: { '@type': 'Country', name: 'United States', sameAs: ['https://www.wikidata.org/wiki/Q30', 'https://en.wikipedia.org/wiki/United_States'] },
     url: pageUrl,
     offers: tierOffers(tier),
   };

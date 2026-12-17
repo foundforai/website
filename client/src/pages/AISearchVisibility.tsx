@@ -24,7 +24,7 @@ const aiSearchVisibilitySchemas = [
       "@type": "ServiceChannel",
       "serviceLocation": { "@type": "VirtualLocation", "url": "https://foundforai.com" }
     },
-    "areaServed": { "@type": "Country", "name": "United States" },
+    "areaServed": {"@type":"Country","name":"United States","sameAs":["https://www.wikidata.org/wiki/Q30","https://en.wikipedia.org/wiki/United_States"]},
     "offers": {
       "@type": "Offer",
       "price": "1595",

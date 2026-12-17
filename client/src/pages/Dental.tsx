@@ -26,7 +26,7 @@ const schemas = [
       '@type': 'BusinessAudience',
       audienceType: 'Dentists and orthodontists',
     },
-    areaServed: { '@type': 'Country', name: 'United States' },
+    areaServed: { '@type': 'Country', name: 'United States', sameAs: ['https://www.wikidata.org/wiki/Q30', 'https://en.wikipedia.org/wiki/United_States'] },
     url: PAGE,
   },
 ];

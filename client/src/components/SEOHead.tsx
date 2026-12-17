@@ -94,10 +94,10 @@ const GLOBAL_GRAPH: object[] = [
       "longitude": -111.810
     },
     "areaServed": [
-      { "@type": "City", "name": "Cottonwood Heights" },
-      { "@type": "City", "name": "Salt Lake City" },
-      { "@type": "City", "name": "Sandy" },
-      { "@type": "City", "name": "Draper" }
+      { "@type": "City", "name": "Cottonwood Heights", "sameAs": ["https://www.wikidata.org/wiki/Q482523", "https://en.wikipedia.org/wiki/Cottonwood_Heights,_Utah"] },
+      { "@type": "City", "name": "Salt Lake City", "sameAs": ["https://www.wikidata.org/wiki/Q23337", "https://en.wikipedia.org/wiki/Salt_Lake_City"] },
+      { "@type": "City", "name": "Sandy", "sameAs": ["https://www.wikidata.org/wiki/Q52470", "https://en.wikipedia.org/wiki/Sandy,_Utah"] },
+      { "@type": "City", "name": "Draper", "sameAs": ["https://www.wikidata.org/wiki/Q482888", "https://en.wikipedia.org/wiki/Draper,_Utah"] }
     ],
     "openingHoursSpecification": [
       {
@@ -138,7 +138,7 @@ const GLOBAL_GRAPH: object[] = [
     "serviceType": "AI Visibility Management",
     "description": "Custom AI visibility and AI-first marketing engagements that help businesses get discovered and recommended by AI assistants like ChatGPT, Gemini, Perplexity, and Claude. Every engagement is scoped to the business.",
     "provider": { "@id": "https://foundforai.com/#org" },
-    "areaServed": "United States",
+    "areaServed": {"@type":"Country","name":"United States","sameAs":["https://www.wikidata.org/wiki/Q30","https://en.wikipedia.org/wiki/United_States"]},
     "url": "https://foundforai.com/services"
   },
   {
