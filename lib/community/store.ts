@@ -156,6 +156,11 @@ export class DocumentCommunityStore implements CommunityStore {
           workshopId: 'This workshop is not open for registration.',
         });
       }
+      if (event.registrationUrl) {
+        throw new CommunityHttpError(400, 'Register for this workshop on the event registration page.', {
+          workshopId: 'Register for this workshop on the event registration page.',
+        });
+      }
       const registered = db.registrations.filter((row) => row.eventId === event.id).length;
       if (event.capacity != null && registered >= event.capacity) {
         throw new CommunityHttpError(409, 'This workshop is full.');

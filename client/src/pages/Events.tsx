@@ -12,6 +12,7 @@ import BookLiveBuildLink from '@/components/BookLiveBuildLink';
 import { AUDIT_CTA_LABEL, AUDIT_PATH, LIVE_BUILD_CTA_LABEL } from '@/data/site';
 import { useCommunityEvents } from '@/lib/community/use-events';
 import type { PublicEvent } from '@/lib/community/types';
+import { eventBySlug, eventDetailPath } from '@/data/events';
 
 const PAGE_URL = 'https://foundforai.com/events';
 
@@ -19,9 +20,9 @@ const collectionPageSchema = {
   '@type': 'CollectionPage',
   '@id': `${PAGE_URL}#page`,
   url: PAGE_URL,
-  name: 'AI Visibility Workshops & Events | Found For AI',
+  name: 'Workshops & Events | Found For AI',
   description:
-    'Workshops from Found For AI on AI visibility. See past sessions, including the June 18, 2026 workshop in Holladay, and ask about a future session.',
+    'Workshops from Found For AI. Register for the January 21, 2027 workshop at Kiln in Holladay, and see the June 18, 2026 past session.',
   isPartOf: { '@id': 'https://foundforai.com/#website' },
   about: { '@id': 'https://foundforai.com/#org' },
   publisher: { '@id': 'https://foundforai.com/#org' },
@@ -57,8 +58,8 @@ export default function Events() {
 
   return (
     <PageLayout
-      title="AI Visibility Workshops & Events | Found For AI"
-      description="Workshops from Found For AI on AI visibility. See past sessions, including the June 18, 2026 workshop in Holladay, and ask about a future session."
+      title="Workshops & Events | Found For AI"
+      description="Workshops from Found For AI. Register for the January 21, 2027 workshop at Kiln in Holladay, and see the June 18, 2026 past session."
       canonical={PAGE_URL}
       schemas={pageSchemas}
     >
@@ -72,8 +73,8 @@ export default function Events() {
             Found For AI Events &amp; Workshops
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Free, practical workshops on AI visibility. Learn what ChatGPT, Gemini, Perplexity,
-            and Claude actually read on your site and what you need to fix to get recommended.
+            Free, practical workshops for local business owners and their teams. Learn how to put
+            AI to work, and what ChatGPT, Gemini, Perplexity, and Claude read on a business website.
           </p>
         </div>
       </section>
@@ -225,16 +226,28 @@ export default function Events() {
 }
 
 function FeaturedEventCard({ event }: { event: PublicEvent }) {
+  const published = eventBySlug(event.id);
+  const detailsPath = eventDetailPath(event.id);
+  const timeLabel = published?.timeLabel || event.timeLabel;
+  const locationLabel = published
+    ? `${published.location.name}, ${published.location.street}, ${published.location.city}, ${published.location.region} ${published.location.postal}`
+    : event.venue || event.onlineUrl || 'To be announced';
+  const hostLabel = published?.slug === 'put-ai-to-work-workshop-january-2027'
+    ? 'Hosted by Dustin Crump, Found For AI'
+    : event.hostLabel;
+  const registerHref = event.registrationUrl || '#register';
+  const registerExternal = Boolean(event.registrationUrl);
+
   return (
     <Card className="overflow-hidden">
       <CardContent className="p-6 md:p-10 grid gap-8 md:grid-cols-[1.4fr_1fr] items-center">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
-              Free
+              Free, registration required
             </span>
             <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-muted text-foreground text-xs font-semibold">
-              {event.hostLabel}
+              {hostLabel}
             </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
               <Calendar className="h-3 w-3" />
@@ -242,7 +255,7 @@ function FeaturedEventCard({ event }: { event: PublicEvent }) {
             </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted text-muted-foreground text-xs font-semibold">
               <MapPin className="h-3 w-3" />
-              {event.venue || 'Online'}
+              {published?.locationLabel || event.venue || 'Online'}
             </span>
           </div>
           <h3 className="mt-5 text-2xl md:text-3xl font-bold tracking-tight leading-tight">
@@ -252,7 +265,10 @@ function FeaturedEventCard({ event }: { event: PublicEvent }) {
             {event.description}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#register">
+            <a
+              href={registerHref}
+              {...(registerExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
               <Button
                 size="lg"
                 className="font-semibold"
@@ -263,8 +279,8 @@ function FeaturedEventCard({ event }: { event: PublicEvent }) {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </a>
-            {event.id === 'ai-visibility-workshop-june-2026' ? (
-              <Link href="/events/ai-visibility-workshop-june-2026">
+            {detailsPath ? (
+              <Link href={detailsPath}>
                 <Button size="lg" variant="outline" className="font-semibold">
                   Event details
                 </Button>
@@ -274,9 +290,10 @@ function FeaturedEventCard({ event }: { event: PublicEvent }) {
         </div>
 
         <div className="rounded-lg bg-primary/5 border p-6 space-y-4">
-          <DetailRow label="When" value={`${event.dateLabel} · ${event.timeLabel}`} />
-          <DetailRow label="Where" value={event.venue || event.onlineUrl || 'To be announced'} />
-          <DetailRow label="Host" value={event.hostLabel} />
+          <DetailRow label="When" value={`${event.dateLabel} · ${timeLabel}`} />
+          <DetailRow label="Where" value={locationLabel} />
+          <DetailRow label="Host" value={hostLabel} />
+          <DetailRow label="Cost" value={published?.cost || 'Free, registration required'} />
         </div>
       </CardContent>
     </Card>
@@ -319,8 +336,9 @@ function EventCardCompact({ event, muted = false }: { event: PublicEvent; muted?
 }
 
 function CardLink({ event, children }: { event: PublicEvent; children: ReactNode }) {
-  if (event.id === 'ai-visibility-workshop-june-2026') {
-    return <Link href="/events/ai-visibility-workshop-june-2026">{children}</Link>;
+  const detailsPath = eventDetailPath(event.id);
+  if (detailsPath) {
+    return <Link href={detailsPath}>{children}</Link>;
   }
   return <div>{children}</div>;
 }

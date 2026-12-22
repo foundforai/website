@@ -21,7 +21,9 @@ export default function WorkshopRegistrationForm({
   events: PublicEvent[];
   sourceBrand: HostBrand;
 }) {
-  const openEvents = events.filter((event) => event.timing === 'upcoming' && event.registrationStatus === 'open');
+  const openEvents = events.filter(
+    (event) => event.timing === 'upcoming' && event.registrationStatus === 'open' && !event.registrationUrl,
+  );
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState('');
   const [success, setSuccess] = useState<Success | null>(null);

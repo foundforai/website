@@ -40,16 +40,27 @@ function request(origin: string, method: string, pathname: string, body?: unknow
 }
 
 const tests: Array<[string, () => Promise<void>]> = [
-  ['seed is only the real June 2026 workshop and it is past', async () => {
-    assert(SEEDED_EVENTS.length === 1, 'seed count');
-    const seed = SEEDED_EVENTS[0];
+  ['seed includes the real June 2026 and January 2027 workshops', async () => {
+    assert(SEEDED_EVENTS.length === 2, 'seed count');
+    const seed = SEEDED_EVENTS.find((event) => event.id === 'ai-visibility-workshop-june-2026');
+    const january = SEEDED_EVENTS.find((event) => event.id === 'put-ai-to-work-workshop-january-2027');
+    assert(seed, 'june seed missing');
+    assert(january, 'january seed missing');
     const june = EVENTS.find((event) => event.slug === seed.id);
+    const januaryCard = EVENTS.find((event) => event.slug === january.id);
     assert(june, 'events.ts missing june workshop');
+    assert(januaryCard, 'events.ts missing january workshop');
     assert(seed.start === june.startISO, 'start drift');
     assert(seed.end === june.endISO, 'end drift');
     assert(seed.title === june.title, 'title drift');
     assert(seed.hostBrand === 'foundforai', 'host');
+    assert(january.start === januaryCard.startISO, 'january start drift');
+    assert(january.end === januaryCard.endISO, 'january end drift');
+    assert(january.title === januaryCard.title, 'january title drift');
+    assert(january.registrationUrl === 'https://luma.com/515em9bc', 'january luma url');
+    assert(january.hostBrand === 'foundforai', 'january host');
     assert(eventTiming(seed, now) === 'past', 'june must be past in November 2026');
+    assert(eventTiming(january, now) === 'upcoming', 'january must be upcoming in November 2026');
     assert(eventTiming({ ...seed, end: futureEnd }, now) === 'upcoming', 'future stays upcoming');
   }],
   ['public events never list the past workshop as upcoming and omit Event eligibility', async () => {
@@ -57,13 +68,21 @@ const tests: Array<[string, () => Promise<void>]> = [
       const response = await request(origin, 'GET', '/api/community/events');
       assert(response.status === 200, 'status');
       const events = (response.body as { events: Array<Record<string, unknown>> }).events;
-      assert(events.length === 1, 'only the seeded workshop');
-      assert(events[0].timing === 'past', 'timing');
-      assert(events[0].schemaEligible === false, 'no event schema for a past workshop');
-      assert(events[0].registrationStatus === 'closed', 'registration closed');
-      assert(events[0].registrationUrl == null, 'no registration url');
-      assert(events[0].hostLabel === 'Hosted by FoundForAI', 'host label');
-      assert(String(events[0].dateLabel).includes('June 18, 2026'), 'denver date');
+      assert(events.length === 2, 'seeded workshops');
+      const june = events.find((event) => event.id === 'ai-visibility-workshop-june-2026');
+      const january = events.find((event) => event.id === 'put-ai-to-work-workshop-january-2027');
+      assert(june, 'june public event');
+      assert(january, 'january public event');
+      assert(june.timing === 'past', 'timing');
+      assert(june.schemaEligible === false, 'no event schema for a past workshop');
+      assert(june.registrationStatus === 'closed', 'registration closed');
+      assert(june.registrationUrl == null, 'no registration url');
+      assert(june.hostLabel === 'Hosted by FoundForAI', 'host label');
+      assert(String(june.dateLabel).includes('June 18, 2026'), 'denver date');
+      assert(january.timing === 'upcoming', 'january upcoming');
+      assert(january.schemaEligible === true, 'january event schema');
+      assert(january.registrationUrl === 'https://luma.com/515em9bc', 'january luma');
+      assert(String(january.dateLabel).includes('January 21, 2027'), 'january date');
     });
   }],
   ['registration validation separates required workshop consent from optional marketing consent', async () => {
@@ -166,7 +185,7 @@ const tests: Array<[string, () => Promise<void>]> = [
       const accepted = marketing.find((consent) => consent.granted === true);
       assert(declined && accepted, 'marketing choices stay separate');
       assert(body.opportunities.length === 0, 'registration must not create a commercial opportunity');
-      assert(body.metrics.upcomingWorkshops === 1, 'future event is upcoming');
+      assert(body.metrics.upcomingWorkshops === 2, 'future event is upcoming');
       assert(!JSON.stringify(body.consents).includes('token'), 'admin snapshot hides consent tokens');
       void adaConsents;
 
@@ -176,6 +195,13 @@ const tests: Array<[string, () => Promise<void>]> = [
         workshopId: 'ai-visibility-workshop-june-2026',
       });
       assert(pastAttempt.status === 400, 'past workshop cannot take registration');
+
+      const lumaAttempt = await request(origin, 'POST', '/api/community/registrations', {
+        ...payload,
+        email: 'luma@example.com',
+        workshopId: 'put-ai-to-work-workshop-january-2027',
+      });
+      assert(lumaAttempt.status === 400, 'luma workshop cannot take on-site registration');
 
       const honeypot = await request(origin, 'POST', '/api/community/registrations', {
         ...payload,
