@@ -326,19 +326,19 @@ export default function EventAIVisibilityWorkshopJune2026() {
       <section className="py-16 md:py-24">
         <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Interested in a future session?
+            The next workshop is January 21, 2027
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            No upcoming workshop dates are currently announced. If you want a session for your team
-            or a local group, get in touch.
+            Found For AI is hosting a free workshop at Kiln in Holladay on Thursday, January 21, 2027.
+            If you want a session for your team or a local group, get in touch.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link
-              href="/contact"
+              href="/events/put-ai-to-work-workshop-january-2027"
               className={primaryAction}
               style={{ backgroundColor: '#0F5FDB', borderColor: '#0F5FDB' }}
             >
-              Get in touch
+              View the January workshop
             </Link>
             <Link
               href="/events"

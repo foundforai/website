@@ -105,6 +105,33 @@ export const EVENTS: EventCard[] = [
     offerValidFrom: "2026-05-29T00:00:00-06:00",
     status: "past",
   },
+  {
+    slug: "put-ai-to-work-workshop-january-2027",
+    title: "Put AI to Work in Your Business: 7 Practical Ways to Start",
+    blurb:
+      "A free 75-minute workshop on Thursday, January 21, 2027 at Kiln in Holladay. Seven practical ways to start using AI in a real business, with live demos you can copy the same day.",
+    description:
+      "A free 75-minute workshop for local business owners and their teams. We go through 7 practical ways to start using AI in a real business, with live demos you can copy the same day: writing emails and quotes, customer and review replies, showing up when people ask ChatGPT or Gemini, paperwork and forms, bookings and follow-ups, marketing, and a simple team playbook. No technical background needed. Bring your phone and one task you wish someone else would do. You leave with a one-page handout of prompts and a checklist. Snacks provided. Seats are limited. Hosted by Dustin Crump, Found For AI.",
+    startISO: "2027-01-21T11:30:00-07:00",
+    endISO: "2027-01-21T12:45:00-07:00",
+    dateLabel: "Thursday, January 21, 2027",
+    timeLabel: "11:30 AM to 12:45 PM MST (doors open 11:15 AM)",
+    locationLabel: "Kiln, The Theater, Holladay, UT",
+    cost: "Free, registration required",
+    registerUrl: "https://luma.com/515em9bc",
+    image: "/events/dustin-crump.jpg",
+    location: {
+      name: "Kiln, The Theater",
+      street: "1895 E Rodeo Walk Dr, Suite B200",
+      city: "Holladay",
+      region: "UT",
+      postal: "84117",
+      country: "US",
+    },
+    performers: ["Dustin Crump"],
+    offerValidFrom: "2026-12-22T00:00:00-07:00",
+    status: "upcoming",
+  },
 ];
 
 export function eventEndMs(event: EventCard): number {
@@ -134,6 +161,14 @@ export const pastEvents = (): EventCard[] =>
   EVENTS.filter((event) => isHeld(event)).sort((a, b) =>
     b.startISO.localeCompare(a.startISO),
   );
+
+export function eventBySlug(slug: string): EventCard | undefined {
+  return EVENTS.find((event) => event.slug === slug);
+}
+
+export function eventDetailPath(slug: string): string | null {
+  return eventBySlug(slug) ? `/events/${slug}` : null;
+}
 
 /**
  * schema.org Event. Past and expired events stay EventScheduled with their
@@ -171,6 +206,10 @@ export const buildEventSchema = (event: EventCard, now: Date = new Date()): Reco
     },
     performer: event.performers.map((name) => ({ "@type": "Person", name })),
   };
+
+  if (event.cost.toLowerCase().startsWith("free")) {
+    schema.isAccessibleForFree = true;
+  }
 
   if (isUpcoming(event, now) && event.registerUrl) {
     schema.offers = {

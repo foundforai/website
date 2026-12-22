@@ -17,7 +17,7 @@ export function useCommunityEvents(): { events: PublicEvent[]; loaded: boolean }
         if (!cancelled && Array.isArray(data.events)) setEvents(data.events);
       })
       .catch(() => {
-        // Keep the seeded June 2026 workshop if the API is unavailable.
+        // Keep the seeded workshops if the API is unavailable.
       })
       .finally(() => {
         if (!cancelled) setLoaded(true);

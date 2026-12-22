@@ -25,6 +25,7 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 const june = EVENTS.find((event) => event.slug === 'ai-visibility-workshop-june-2026');
+const january = EVENTS.find((event) => event.slug === 'put-ai-to-work-workshop-january-2027');
 
 function withStatus(status: EventCard['status'], endISO: string): EventCard {
   if (!june) throw new Error('june event missing');
@@ -42,6 +43,25 @@ const tests: Array<[string, () => void]> = [
     assert(!isUpcoming(june, new Date('2026-11-23T12:00:00-07:00')), 'should not be upcoming in November 2026');
     assert(pastEvents().some((event) => event.slug === june.slug), 'missing from past list');
     assert(!upcomingEvents(new Date('2026-11-23T12:00:00-07:00')).some((event) => event.slug === june.slug), 'still upcoming');
+  }],
+  ['january 2027 kiln workshop is upcoming with luma registration', () => {
+    assert(january, 'january event missing');
+    assert(january.status === 'upcoming', 'status should be upcoming');
+    assert(january.startISO === '2027-01-21T11:30:00-07:00', 'start');
+    assert(january.endISO === '2027-01-21T12:45:00-07:00', 'end');
+    assert(january.dateLabel === 'Thursday, January 21, 2027', 'date label');
+    assert(january.registerUrl === 'https://luma.com/515em9bc', 'luma url');
+    assert(january.location.street.includes('Suite B200'), 'suite');
+    assert(january.location.city === 'Holladay', 'city');
+    assert(isUpcoming(january, new Date('2026-12-22T12:00:00-07:00')), 'upcoming in December 2026');
+    assert(!isHeld(january), 'not held yet');
+    assert(upcomingEvents(new Date('2026-12-22T12:00:00-07:00')).some((event) => event.slug === january.slug), 'on upcoming list');
+    assert(!pastEvents().some((event) => event.slug === january.slug), 'not on past list');
+    const copy = `${january.title} ${january.blurb} ${january.description} ${january.timeLabel} ${january.locationLabel} ${january.cost}`;
+    assert(!copy.includes('—') && !copy.includes('–'), 'dash in january copy');
+    assert(!/fripse/i.test(copy), 'fripse in january copy');
+    assert(copy.includes('Snacks provided'), 'snacks');
+    assert(!/lunch included/i.test(copy), 'lunch');
   }],
   ['a past end time removes an unconfirmed event from upcoming without marking it held', () => {
     const expired = withStatus('upcoming', '2026-06-18T11:30:00-06:00');
@@ -70,6 +90,28 @@ const tests: Array<[string, () => void]> = [
     assert(!json.includes('EventCancelled'), 'must not say cancelled');
     assert(!json.includes('EventCompleted'), 'must not invent EventCompleted');
     assert(!json.includes('luma.com'), 'registration url must not be in schema');
+  }],
+  ['january schema includes free offer, holladay location, and found for ai organizer', () => {
+    assert(january, 'january event missing');
+    const schema = buildEventSchema(january, new Date('2026-12-22T12:00:00-07:00'));
+    assert(schema['@type'] === 'EducationEvent', 'education event');
+    assert(schema.startDate === '2027-01-21T11:30:00-07:00', 'start');
+    assert(schema.endDate === '2027-01-21T12:45:00-07:00', 'end');
+    assert(schema.isAccessibleForFree === true, 'free');
+    const offers = schema.offers as { price?: string; priceCurrency?: string; url?: string };
+    assert(offers.price === '0', 'price');
+    assert(offers.priceCurrency === 'USD', 'currency');
+    assert(offers.url === 'https://luma.com/515em9bc', 'offer url');
+    const location = schema.location as { name?: string; address?: { streetAddress?: string; addressLocality?: string; postalCode?: string } };
+    assert(String(location.name).includes('Kiln'), 'venue');
+    assert(String(location.address?.streetAddress).includes('Suite B200'), 'suite');
+    assert(location.address?.addressLocality === 'Holladay', 'holladay');
+    assert(location.address?.postalCode === '84117', 'postal');
+    const organizer = schema.organizer as { name?: string };
+    assert(organizer.name === 'Found For AI', 'organizer');
+    const json = JSON.stringify(schema);
+    assert(!json.includes('—') && !json.includes('–'), 'dash in schema');
+    assert(!/fripse/i.test(json), 'fripse in schema');
   }],
   ['workshop photos are real files with factual text and no named people', () => {
     assert(JUNE_2026_WORKSHOP_PHOTOS.length === 3, 'expected 3 photos');

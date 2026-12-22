@@ -4,7 +4,7 @@ import { JUNE_2026_WORKSHOP_PHOTOS, type CommunityPhoto } from './community.ts';
 export const COMMUNITY_PAGE_URL = 'https://foundforai.com/community';
 export const COMMUNITY_TITLE = 'Community & Practical AI Workshops | Found For AI';
 export const COMMUNITY_DESCRIPTION =
-  'Explore Dustin Crump’s past ChatGPT meetups, practical small-business AI projects, and ideas for future Found For AI community workshops.';
+  'Explore Dustin Crump’s past ChatGPT meetups, practical small-business AI projects, and Found For AI community workshops, including the January 21, 2027 session in Holladay.';
 /** Landscape workshop photo. SEOHead turns this path into og:image and twitter:image. */
 export const COMMUNITY_OG_IMAGE = '/events/june-2026-workshop-1.jpg';
 
@@ -24,7 +24,7 @@ export const DUSTIN_SAME_AS = [
 export const COMMUNITY_FAQS = [
   {
     q: 'Does Found For AI run workshops?',
-    a: 'Dustin has hosted local meetups on using ChatGPT, and Found For AI held an AI Visibility Workshop on June 18, 2026 at Kiln in Holladay, Utah. No upcoming workshop dates are currently announced. You can ask about a future session.',
+    a: 'Dustin has hosted local meetups on using ChatGPT, and Found For AI held an AI Visibility Workshop on June 18, 2026 at Kiln in Holladay, Utah. The next scheduled workshop is Thursday, January 21, 2027 at Kiln in Holladay. You can also ask about a future session.',
   },
   {
     q: 'What did the June 2026 workshop cover?',

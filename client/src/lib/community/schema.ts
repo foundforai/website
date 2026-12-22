@@ -1,8 +1,15 @@
+import { EVENTS, buildEventSchema, isUpcoming } from '../../data/events.ts';
 import type { PublicEvent } from './types.ts';
 
 /** Event structured data for a real upcoming workshop only. */
 export function upcomingEventSchema(event: PublicEvent): Record<string, unknown> | null {
   if (!event.schemaEligible) return null;
+
+  const published = EVENTS.find((item) => item.slug === event.id);
+  if (published && isUpcoming(published)) {
+    return buildEventSchema(published);
+  }
+
   const organizer =
     event.hostBrand === 'fripse'
       ? { '@type': 'Organization', name: 'Fripse AI', url: 'https://fripseai.com' }
@@ -28,12 +35,13 @@ export function upcomingEventSchema(event: PublicEvent): Record<string, unknown>
     location,
     organizer,
     performer: [{ '@type': 'Person', name: event.instructor }],
+    isAccessibleForFree: true,
   };
   if (event.image) schema.image = [event.image];
-  if (event.registrationStatus === 'open') {
+  if (event.registrationStatus === 'open' || event.registrationUrl) {
     schema.offers = {
       '@type': 'Offer',
-      url: 'https://foundforai.com/events#register',
+      url: event.registrationUrl || 'https://foundforai.com/events#register',
       price: '0',
       priceCurrency: 'USD',
       availability: event.seatsRemaining === 0 ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',

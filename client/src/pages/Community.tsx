@@ -4,7 +4,7 @@ import ApprovedTestimonials from '@/components/community/ApprovedTestimonials';
 import CommunityPhotoGrid from '@/components/CommunityPhotoGrid';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { EVENTS } from '@/data/events';
+import { EVENTS, eventBySlug, eventDetailPath } from '@/data/events';
 import {
   EARLIER_MEETUP_PHOTOS,
   JUNE_2026_WORKSHOP_PHOTOS,
@@ -230,8 +230,9 @@ export default function Community() {
             ))}
           </ul>
           <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">
-            No upcoming workshop dates are currently announced. Interested in attending or hosting a
-            session? Get in touch and tell me what would be useful for your business.
+            The next scheduled workshop is Thursday, January 21, 2027 at Kiln in Holladay.
+            Interested in attending or hosting a session? Get in touch and tell me what would be
+            useful for your business.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
@@ -294,17 +295,17 @@ export default function Community() {
 }
 
 function EventLine({ event }: { event: { id: string; title: string; hostLabel: string; dateLabel: string; timeLabel: string } }) {
-  const details = event.id === 'ai-visibility-workshop-june-2026'
-    ? `/events/${event.id}`
-    : '/events#register';
+  const details = eventDetailPath(event.id) || '/events#register';
+  const published = eventBySlug(event.id);
+  const timeLabel = published?.timeLabel || event.timeLabel;
   return (
     <article className="rounded-lg border bg-card p-4">
       <p className="text-sm font-semibold">{event.hostLabel}</p>
       <h3 className="mt-1 text-xl font-bold">{event.title}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{event.dateLabel} · {event.timeLabel}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{event.dateLabel} · {timeLabel}</p>
       <p className="mt-3">
         <Link href={details} className="text-primary font-semibold hover:underline">
-          {event.id === 'ai-visibility-workshop-june-2026' ? 'View the workshop page' : 'Registration details'}
+          {eventDetailPath(event.id) ? 'View the workshop page' : 'Registration details'}
         </Link>
       </p>
     </article>
