@@ -3,7 +3,6 @@ import PageLayout from '@/components/PageLayout';
 import { CtaBand, FaqList } from '@/components/marketing/RevampBlocks';
 import {
   HOME_CTA_LABEL,
-  HOME_DALLAS_APEX_PLACEHOLDER,
   HOME_DESCRIPTION,
   HOME_FAQS,
   HOME_HEADLINE,
@@ -104,7 +103,7 @@ export default function Home() {
           <div className="revamp-wrap">
             <h2>{HOME_PROOF_TITLE}</h2>
             <p className="revamp-sub">Published client work only. No invented results.</p>
-            <div className="revamp-grid2">
+            <div className="revamp-proof-solo">
               <article className="revamp-card" data-testid="proof-loxxie">
                 <span className="revamp-eyebrow">Case study</span>
                 <h3>{HOME_LOXXIE_TITLE}</h3>
@@ -114,11 +113,6 @@ export default function Home() {
                     {HOME_LOXXIE_LINK_LABEL}
                   </Link>
                 </p>
-              </article>
-              <article className="revamp-card placeholder" data-testid="proof-dallas-apex-placeholder">
-                <span className="revamp-placeholder-label">Placeholder</span>
-                <h3>Dallas Apex</h3>
-                <p>{HOME_DALLAS_APEX_PLACEHOLDER}</p>
               </article>
             </div>
           </div>
@@ -133,7 +127,7 @@ export default function Home() {
                 <article className="revamp-tier" key={offer.id} data-testid={`offer-${offer.id}`}>
                   <h3>{offer.name}</h3>
                   <div className="revamp-price">
-                    {offer.price} <small>{offer.cadence}</small>
+                    {offer.price} {offer.cadence ? <small>{offer.cadence}</small> : null}
                   </div>
                   <ul>
                     {offer.items.map((item) => (

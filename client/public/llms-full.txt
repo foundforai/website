@@ -155,7 +155,7 @@ business days. This does not book anything.
 
 #### Monitoring + Visibility
 
-$199 to $399 per month. Monthly agent re-tests, follow-up help for
+From $199/mo. Monthly agent re-tests, follow-up help for
 quiet leads, AI visibility (AEO) tuning, and a plain monthly report.
 
 ### 7.4 Step 2: Put AI to work
@@ -256,7 +256,7 @@ and rely on phone calls, bookings, or estimates. Typical fits include:
 **How does pricing work?**
 Published prices are at https://foundforai.com/services.
 The live build is free. The AI Actions Audit is free. Step 1,
-Monitoring + Visibility, is $199 to $399 per month. Step 2, Put AI to
+Monitoring + Visibility, is From $199/mo. Step 2, Put AI to
 work: AI Actions Setup is $1,500 to $2,500 one time, AI Receptionist
 is $500 setup with plans from $299 per month, and Workflow Setup is
 from $1,500 one time. Multi-location and agency work is scoped
@@ -341,7 +341,7 @@ discovery.
 
 ## 13. Primary Pages
 
-- https://foundforai.com/ : Home. AI visibility: when someone asks ChatGPT for a business like yours, you show up. Offers: Monthly AI Visibility ($199 to $399 per month), Staff AI Training (coaching from $200, team workshops from $1,500, brokerage classes contact us), and One-time AI Setup (from $1,500).
+- https://foundforai.com/ : Home. AI visibility: when someone asks ChatGPT for a business like yours, you show up. Offers: Monthly AI Visibility (From $199/mo), Staff AI Training (coaching from $200, team workshops from $1,500, brokerage classes contact us), and One-time AI Setup (from $1,500).
 - https://foundforai.com/live-build : Free live build. $0. 30 minutes, one task.
 - https://foundforai.com/ai-actions : How AI Actions work
 - https://foundforai.com/dental : Dentists and orthodontists
@@ -349,7 +349,7 @@ discovery.
 - https://foundforai.com/ai-receptionist : AI Receptionist for the phone line
 - https://foundforai.com/ai-training : Hands-on AI training for staff. Coaching starts at $200 per 90-minute session. Team workshops start at $1,500. Brokerage and sales-meeting classes: Contact us.
 - https://foundforai.com/audit : Free AI Actions Audit
-- https://foundforai.com/services : Published prices. Step 1 Monitoring + Visibility ($199 to $399 per month). Step 2 AI Actions Setup ($1,500 to $2,500), AI Receptionist ($500 setup, plans from $299 per month), Workflow Setup (from $1,500).
+- https://foundforai.com/services : Published prices. Step 1 Monitoring + Visibility (From $199/mo). Step 2 AI Actions Setup ($1,500 to $2,500), AI Receptionist ($500 setup, plans from $299 per month), Workflow Setup (from $1,500).
 - https://foundforai.com/case-studies : Published case studies.
 - https://foundforai.com/case-studies/loxxie-hair-chatgpt : Loxxie Hair ChatGPT Business Agent, launched December 11, 2026, connected to 292 Shopify product offers.
 - https://foundforai.com/case-studies/salt-lake-orthodontist : Oct 27, 2026 test

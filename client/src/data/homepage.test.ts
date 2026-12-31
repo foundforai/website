@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import {
   HOME_CTA_LABEL,
-  HOME_DALLAS_APEX_PLACEHOLDER,
   HOME_DESCRIPTION,
   HOME_FAQS,
   HOME_HEADLINE,
@@ -20,7 +19,9 @@ function assert(condition: unknown, message: string): asserts condition {
 const homePage = readFileSync(new URL('../pages/Home.tsx', import.meta.url), 'utf8');
 const homeCopy = readFileSync(new URL('./homepage-copy.ts', import.meta.url), 'utf8');
 const llms = readFileSync(new URL('../../public/llms.txt', import.meta.url), 'utf8');
+const llmsFull = readFileSync(new URL('../../public/llms-full.txt', import.meta.url), 'utf8');
 const homepageBlob = `${homePage}\n${homeCopy}`;
+const homeSchema = schemaSource.slice(schemaSource.indexOf('export function homeOfferSchemas'));
 
 const FORBIDDEN = [
   { name: 'em dash', test: (text: string) => text.includes('\u2014') },
@@ -50,19 +51,24 @@ const tests: Array<[string, () => void]> = [
     assert(!/orthodont/i.test(homepageBlob), 'homepage still mentions orthodontist');
     assert(!/free live build/i.test(homepageBlob), 'homepage still features the free build');
   }],
-  ['homepage proof uses published Loxxie facts and a Dallas Apex placeholder', () => {
+  ['homepage proof uses published Loxxie facts only', () => {
     assert(HOME_LOXXIE_BODY.includes('Loxxie Hair'), 'loxxie name missing');
     assert(HOME_LOXXIE_BODY.includes('292'), 'loxxie offer count missing');
     assert(HOME_LOXXIE_BODY.includes('December 11, 2026'), 'loxxie launch date missing');
     assert(HOME_LOXXIE_BODY.includes('Salt Lake City, Utah'), 'loxxie location missing');
     assert(homePage.includes('HOME_LOXXIE_HREF'), 'loxxie link missing');
-    assert(HOME_DALLAS_APEX_PLACEHOLDER === 'Dallas Apex results: pending client approval', 'placeholder text changed');
-    assert(homePage.includes('placeholder'), 'placeholder styling missing');
+    assert(homePage.includes('revamp-proof-solo'), 'single proof layout missing');
+    assert(!/dallas apex/i.test(homepageBlob), 'Dallas Apex still in homepage copy');
+    assert(!/dallas apex/i.test(homeSchema), 'Dallas Apex still in homepage schema');
+    assert(!/dallas apex/i.test(llms), 'Dallas Apex still in llms.txt');
+    assert(!/dallas apex/i.test(llmsFull), 'Dallas Apex still in llms-full.txt');
   }],
   ['homepage lists the three offers and training path', () => {
     assert(HOME_OFFERS.length === 3, 'expected three offers');
     assert(HOME_OFFERS[0].name === 'Monthly AI Visibility', 'monthly offer missing');
-    assert(HOME_OFFERS[0].price === '$199 to $399', 'monthly price missing');
+    assert(HOME_OFFERS[0].price === 'From $199/mo', 'monthly price missing');
+    assert(!HOME_OFFERS[0].price.includes('399'), 'monthly offer still lists 399');
+    assert(!JSON.stringify(HOME_OFFERS[0]).includes('399'), 'monthly offer still lists 399');
     assert(HOME_OFFERS[1].name === 'Staff AI Training', 'training offer missing');
     assert(HOME_OFFERS[1].moreHref === '/ai-training', 'training path missing');
     assert(HOME_OFFERS[2].name === 'One-time AI Setup', 'setup offer missing');
@@ -74,15 +80,21 @@ const tests: Array<[string, () => void]> = [
     assert(guarantee, 'guarantee question missing');
     assert(guarantee.a.startsWith('No one honestly can.'), 'guarantee answer changed too far');
     assert(HOME_FAQS.length >= 4 && HOME_FAQS.length <= 6, 'faq count out of range');
+    const priceFaq = HOME_FAQS.find((item) => item.q === 'What does Monthly AI Visibility cost?');
+    assert(priceFaq?.a.includes('From $199/mo'), 'faq monthly price missing');
+    assert(!priceFaq?.a.includes('399'), 'faq still lists 399');
     assert(homePage.includes('faqPageSchema('), 'homepage faq schema missing');
     assert(homePage.includes('HOME_FAQS'), 'homepage faq source missing');
     assert(schemaSource.includes('export function homeOfferSchemas'), 'home offer schema helper missing');
-    assert(schemaSource.includes("HOME_OFFERS[0]"), 'schema monthly offer source missing');
-    assert(schemaSource.includes("HOME_OFFERS[1]"), 'schema training offer source missing');
-    assert(schemaSource.includes("HOME_OFFERS[2]"), 'schema setup offer source missing');
+    assert(schemaSource.includes('HOME_OFFERS[0]'), 'schema monthly offer source missing');
+    assert(schemaSource.includes('HOME_OFFERS[1]'), 'schema training offer source missing');
+    assert(schemaSource.includes('HOME_OFFERS[2]'), 'schema setup offer source missing');
+    assert(homeSchema.includes('minPrice: 199'), 'schema monthly minPrice missing');
+    assert(homeSchema.includes("unitText: 'monthly'"), 'schema monthly unit missing');
+    assert(!homeSchema.includes('399'), 'homepage schema still lists 399');
+    assert(!homeSchema.includes('highPrice'), 'homepage schema still lists a max price');
     assert(schemaSource.includes("lowPrice: '200'"), 'schema coaching price missing');
     assert(schemaSource.includes("lowPrice: '1500'"), 'schema workshop price missing');
-    assert(schemaSource.includes('pricing.monitoring.lowPrice'), 'schema monthly price missing');
     assert(schemaSource.includes('pricing.workflow.lowPrice'), 'schema setup price missing');
   }],
   ['homepage copy has no dashes, jargon, or banned names', () => {
@@ -91,15 +103,22 @@ const tests: Array<[string, () => void]> = [
       assert(!rule.test(HOME_TITLE), `homepage title contains ${rule.name}`);
       assert(!rule.test(HOME_DESCRIPTION), `homepage description contains ${rule.name}`);
       assert(!rule.test(JSON.stringify(HOME_FAQS)), `homepage faq contains ${rule.name}`);
-      assert(!rule.test(schemaSource.slice(schemaSource.indexOf('export function homeOfferSchemas'))), `homepage schema contains ${rule.name}`);
+      assert(!rule.test(homeSchema), `homepage schema contains ${rule.name}`);
     }
   }],
-  ['llms.txt homepage summary matches the new offer set', () => {
+  ['llms files use From $199/mo and omit 399', () => {
     assert(llms.includes('AI visibility: when someone asks ChatGPT for a business like yours, you show up.'), 'llms homepage summary missing');
     assert(llms.includes('Monthly AI Visibility'), 'llms monthly offer missing');
     assert(llms.includes('Staff AI Training'), 'llms training offer missing');
     assert(llms.includes('One-time AI Setup'), 'llms setup offer missing');
+    assert(llms.includes('From $199/mo'), 'llms monthly price missing');
+    assert(llmsFull.includes('From $199/mo'), 'llms-full monthly price missing');
+    assert(!llms.includes('399'), 'llms.txt still lists 399');
+    assert(!llmsFull.includes('399'), 'llms-full.txt still lists 399');
+    assert(!llms.includes('199 to 399'), 'llms.txt still lists the old range');
+    assert(!llmsFull.includes('199 to 399'), 'llms-full.txt still lists the old range');
     assert(!llms.includes('Home. Get found by AI, then put it to work.'), 'old homepage summary still in llms.txt');
+    assert(llms.includes('https://foundforai.com/ai-training'), 'ai training URL missing from llms.txt');
   }],
 ];
 

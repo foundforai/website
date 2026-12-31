@@ -46,8 +46,6 @@ export const HOME_LOXXIE_HREF = '/case-studies/loxxie-hair-chatgpt';
 
 export const HOME_LOXXIE_LINK_LABEL = 'Read the Loxxie Hair case study';
 
-export const HOME_DALLAS_APEX_PLACEHOLDER = 'Dallas Apex results: pending client approval';
-
 export const HOME_OFFERS_TITLE = 'Three ways to work with Found For AI';
 
 export const HOME_OFFERS_SUB =
@@ -57,8 +55,8 @@ export const HOME_OFFERS = [
   {
     id: 'monthly-ai-visibility',
     name: 'Monthly AI Visibility',
-    price: '$199 to $399',
-    cadence: 'per month',
+    price: 'From $199/mo',
+    cadence: '',
     items: [
       'We check each month whether assistants can find and name your business',
       'We help you follow up with people who asked and then went quiet',
@@ -111,7 +109,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What does Monthly AI Visibility cost?',
-    a: 'Monthly AI Visibility is $199 to $399 per month. A written proposal confirms the exact fee inside that range.',
+    a: 'Monthly AI Visibility is From $199/mo. A written proposal confirms the exact fee.',
   },
   {
     q: 'What if I also want staff training or a one-time setup?',
