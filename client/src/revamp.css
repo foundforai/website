@@ -365,6 +365,30 @@ html {
   font-size: 20px;
 }
 
+.revamp-card.placeholder {
+  border: 2px dashed hsl(38 80% 42%);
+  background: #fff8e6;
+  box-shadow: none;
+}
+
+.revamp-placeholder-label {
+  display: inline-block;
+  color: hsl(32 80% 28%);
+  background: #ffe8b3;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.revamp-card.placeholder p {
+  color: hsl(32 40% 28%);
+  font-weight: 700;
+}
+
 .revamp-card p,
 .revamp-muted {
   margin: 0;
