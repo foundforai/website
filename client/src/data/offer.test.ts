@@ -106,7 +106,8 @@ const tests: Array<[string, () => void]> = [
     assert(llms.includes(PARENT_BRAND_LINE), 'parent line missing');
     assert(!llms.includes('fripse.com') && !llms.includes('fripseai.com'), 'old Fripse URL still in llms.txt');
     assert(llms.includes('https://foundforai.com/live-build'), 'live build URL missing');
-    assert(llms.includes('$199 to $399'), 'monitoring price missing');
+    assert(llms.includes('From $199/mo'), 'monitoring price missing');
+    assert(!llms.includes('399'), 'old monitoring max price still in llms.txt');
     assert(llms.includes('$1,500 to $2,500'), 'ai actions price missing');
     assert(llms.includes('$500 setup'), 'receptionist setup missing');
     assert(llms.includes('$299'), 'receptionist monthly missing');

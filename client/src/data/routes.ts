@@ -25,7 +25,7 @@ const STATIC_DEFAULT_LASTMOD = '2026-05-04';
 const REVAMP_LASTMOD = '2026-10-27';
 
 const STATIC_ROUTES: RouteEntry[] = [
-  { path: '/', prerender: true, sitemap: true, priority: 1.0, changefreq: 'weekly', lastmod: '2026-12-08' },
+  { path: '/', prerender: true, sitemap: true, priority: 1.0, changefreq: 'weekly', lastmod: '2026-12-31' },
   { path: '/ai-actions', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-11' },
   { path: '/ai-receptionist', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-26' },
   { path: '/ai-training', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-31' },

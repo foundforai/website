@@ -365,6 +365,11 @@ html {
   font-size: 20px;
 }
 
+.revamp-proof-solo {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
 .revamp-card p,
 .revamp-muted {
   margin: 0;
