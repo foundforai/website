@@ -57,45 +57,45 @@ export const AI_TRAINING_WORKSHOPS = [
   },
 ] as const;
 
-export type AiTrainingPhotoSlot = {
-  id: string;
-  src: string | null;
+export type AiTrainingPhoto = {
+  src: string;
   alt: string;
   caption: string;
   width: number;
   height: number;
 };
 
-/**
- * Photo slots for Kiln workshop images. Leave src as null until a real
- * local file is added under client/public. Do not hotlink external images.
- */
-export const AI_TRAINING_PHOTO_SLOTS: AiTrainingPhotoSlot[] = [
+/** Same June 2026 Kiln files used on /events/ai-visibility-workshop-june-2026. */
+export const AI_TRAINING_PHOTOS: AiTrainingPhoto[] = [
   {
-    id: 'kiln-workshop-room',
-    src: null,
-    alt: 'Photo slot for a Kiln workshop room set up for a small business AI training session',
-    caption: 'Workshop room at Kiln. Photo coming after the next session.',
-    width: 1200,
-    height: 800,
+    src: '/events/june-2026-workshop-1.jpg',
+    alt: 'A presenter explaining a slide to a seated audience during a hands-on AI workshop for local business owners at Kiln in Holladay, Utah',
+    caption: 'June 18, 2026 workshop at Kiln in Holladay.',
+    width: 1600,
+    height: 1200,
   },
   {
-    id: 'kiln-workshop-tables',
-    src: null,
-    alt: 'Photo slot for workshop tables and materials used during hands-on AI training',
-    caption: 'Hands-on tables. Photo coming after the next session.',
-    width: 1200,
-    height: 800,
+    src: '/events/june-2026-workshop-2.jpg',
+    alt: 'Two presenters leading a hands-on AI workshop for local business owners at Kiln in Holladay, Utah',
+    caption: 'Presenters and a seated audience at the Kiln workshop.',
+    width: 1600,
+    height: 1200,
   },
   {
-    id: 'kiln-workshop-practice',
-    src: null,
-    alt: 'Photo slot for a practice exercise during a Kiln AI workshop, with no people shown',
-    caption: 'Practice exercise. Photo coming after the next session.',
+    src: '/events/june-2026-workshop-3.jpg',
+    alt: 'Presenters walking through a slide during a hands-on AI workshop at Kiln in Holladay, Utah',
+    caption: 'A slide walkthrough during the June 2026 workshop.',
     width: 1200,
-    height: 800,
+    height: 1600,
   },
 ];
+
+export const AI_TRAINING_TRAINER_PHOTO = {
+  src: '/events/dustin-crump.jpg',
+  alt: 'Dustin Crump, founder of Found For AI',
+  width: 600,
+  height: 600,
+} as const;
 
 export const AI_TRAINING_FAQS: { q: string; a: string }[] = [
   {

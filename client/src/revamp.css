@@ -958,29 +958,45 @@ html {
   font-size: 16px;
 }
 
+.ai-training-trainer {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.ai-training-trainer img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 16px;
+  border: 1px solid hsl(220 14% 89%);
+}
+
+.ai-training-trainer h2 {
+  margin-bottom: 10px;
+}
+
 .ai-training-photos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
+  align-items: start;
 }
 
 .ai-training-photo {
   margin: 0;
 }
 
-.ai-training-photo img,
-.ai-training-photo-slot {
+.ai-training-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  height: auto;
   object-fit: cover;
   border-radius: 16px;
   border: 1px solid hsl(220 14% 89%);
-}
-
-.ai-training-photo-slot {
-  background:
-    linear-gradient(145deg, hsl(216 40% 96%) 0%, hsl(220 18% 90%) 55%, hsl(216 30% 86%) 100%);
 }
 
 .ai-training-photo figcaption {
@@ -990,6 +1006,10 @@ html {
 }
 
 @media (max-width: 900px) {
+  .ai-training-trainer {
+    grid-template-columns: 1fr;
+  }
+
   .ai-training-photos {
     grid-template-columns: 1fr;
   }

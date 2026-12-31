@@ -15,7 +15,8 @@ import {
   AI_TRAINING_OFFERS,
   AI_TRAINING_OG_IMAGE,
   AI_TRAINING_PAGE,
-  AI_TRAINING_PHOTO_SLOTS,
+  AI_TRAINING_PHOTOS,
+  AI_TRAINING_TRAINER_PHOTO,
   AI_TRAINING_STRIPE_URL,
   AI_TRAINING_TITLE,
   AI_TRAINING_WORKSHOPS,
@@ -153,32 +154,44 @@ export default function AiTraining() {
           </div>
         </section>
 
-        <section className="revamp-section" id="photos">
+        <section className="revamp-section" id="trainer">
+          <div className="revamp-wrap ai-training-trainer">
+            <img
+              src={AI_TRAINING_TRAINER_PHOTO.src}
+              alt={AI_TRAINING_TRAINER_PHOTO.alt}
+              width={AI_TRAINING_TRAINER_PHOTO.width}
+              height={AI_TRAINING_TRAINER_PHOTO.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <h2>Who leads the training</h2>
+              <p className="revamp-sub" style={{ marginBottom: 0 }}>
+                Dustin Crump, founder of Found For AI, leads the coaching, team workshops, and sales-meeting classes in plain language.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="revamp-section alt" id="photos">
           <div className="revamp-wrap">
             <h2>Workshop photos</h2>
             <p className="revamp-sub">
-              Photo slots for Kiln workshop images. Real photos can be dropped into these slots later.
+              Photos from the June 18, 2026 session at Kiln in Holladay.
             </p>
             <div className="ai-training-photos">
-              {AI_TRAINING_PHOTO_SLOTS.map((slot) => (
-                <figure className="ai-training-photo" key={slot.id} data-photo-slot={slot.id}>
-                  {slot.src ? (
-                    <img
-                      src={slot.src}
-                      alt={slot.alt}
-                      width={slot.width}
-                      height={slot.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <div
-                      className="ai-training-photo-slot"
-                      role="img"
-                      aria-label={slot.alt}
-                    />
-                  )}
-                  <figcaption>{slot.caption}</figcaption>
+              {AI_TRAINING_PHOTOS.map((photo) => (
+                <figure className="ai-training-photo" key={photo.src}>
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+                  />
+                  <figcaption>{photo.caption}</figcaption>
                 </figure>
               ))}
             </div>

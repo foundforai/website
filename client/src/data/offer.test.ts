@@ -9,7 +9,9 @@ import {
   AI_TRAINING_FAQS,
   AI_TRAINING_OFFERS,
   AI_TRAINING_PAGE,
+  AI_TRAINING_PHOTOS,
   AI_TRAINING_STRIPE_URL,
+  AI_TRAINING_TRAINER_PHOTO,
   AI_TRAINING_WORKSHOPS,
   buildAiTrainingSchemas,
   isAiTrainingBookedSearch,
@@ -158,6 +160,22 @@ const tests: Array<[string, () => void]> = [
     }
     assert(AI_TRAINING_FAQS.length === 4, 'faq count');
     assert(AI_TRAINING_OFFERS.length === 3, 'offer count');
+    assert(AI_TRAINING_PHOTOS.length === 3, 'workshop photo count');
+    assert(AI_TRAINING_PHOTOS[0].src === '/events/june-2026-workshop-1.jpg', 'photo 1 path');
+    assert(AI_TRAINING_PHOTOS[1].src === '/events/june-2026-workshop-2.jpg', 'photo 2 path');
+    assert(AI_TRAINING_PHOTOS[2].src === '/events/june-2026-workshop-3.jpg', 'photo 3 path');
+    assert(AI_TRAINING_PHOTOS[0].width === 1600 && AI_TRAINING_PHOTOS[0].height === 1200, 'photo 1 size');
+    assert(AI_TRAINING_PHOTOS[2].width === 1200 && AI_TRAINING_PHOTOS[2].height === 1600, 'photo 3 size');
+    assert(AI_TRAINING_TRAINER_PHOTO.src === '/events/dustin-crump.jpg', 'trainer photo path');
+    for (const photo of AI_TRAINING_PHOTOS) {
+      assert(photo.alt.trim().length > 0, 'photo alt');
+      assert(!photo.alt.includes('\u2014') && !photo.alt.includes('\u2013'), 'dash in photo alt');
+      assert(!/dustin|brian/i.test(photo.alt), 'named person in workshop photo alt');
+    }
+    assert(AI_TRAINING_TRAINER_PHOTO.alt.includes('Dustin Crump'), 'trainer alt');
+    assert(page.includes('AI_TRAINING_PHOTOS'), 'page renders workshop photos');
+    assert(!page.includes('ai-training-photo-slot'), 'placeholder slot still on page');
+    assert(!data.includes('src: null'), 'placeholder src still in data');
     assert(!blob.includes('\u2014') && !blob.includes('\u2013'), 'dash in ai training copy');
     assert(!/openworks/i.test(blob), 'OpenWorks mentioned');
     assert(!/openai/i.test(blob), 'OpenAI mentioned');
