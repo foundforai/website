@@ -950,6 +950,71 @@ html {
   flex-shrink: 0;
 }
 
+.ai-training-booked {
+  background: hsl(160 45% 94%);
+  border-bottom: 1px solid hsl(160 30% 82%);
+  color: hsl(220 20% 15%);
+  padding: 14px 0;
+  font-size: 16px;
+}
+
+.ai-training-trainer {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.ai-training-trainer img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 16px;
+  border: 1px solid hsl(220 14% 89%);
+}
+
+.ai-training-trainer h2 {
+  margin-bottom: 10px;
+}
+
+.ai-training-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.ai-training-photo {
+  margin: 0;
+}
+
+.ai-training-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid hsl(220 14% 89%);
+}
+
+.ai-training-photo figcaption {
+  margin-top: 10px;
+  color: hsl(220 10% 42%);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .ai-training-trainer {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-training-photos {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1180px) {
   .site-nav-audit {
     display: none;
