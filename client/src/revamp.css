@@ -950,6 +950,51 @@ html {
   flex-shrink: 0;
 }
 
+.ai-training-booked {
+  background: hsl(160 45% 94%);
+  border-bottom: 1px solid hsl(160 30% 82%);
+  color: hsl(220 20% 15%);
+  padding: 14px 0;
+  font-size: 16px;
+}
+
+.ai-training-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.ai-training-photo {
+  margin: 0;
+}
+
+.ai-training-photo img,
+.ai-training-photo-slot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid hsl(220 14% 89%);
+}
+
+.ai-training-photo-slot {
+  background:
+    linear-gradient(145deg, hsl(216 40% 96%) 0%, hsl(220 18% 90%) 55%, hsl(216 30% 86%) 100%);
+}
+
+.ai-training-photo figcaption {
+  margin-top: 10px;
+  color: hsl(220 10% 42%);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .ai-training-photos {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1180px) {
   .site-nav-audit {
     display: none;
