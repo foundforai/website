@@ -3,6 +3,19 @@ import { join } from 'node:path';
 import { pricing } from './pricing.ts';
 import { LIVE_BUILD_BOOKING_URL, PARENT_BRAND_LINE } from './site.ts';
 import { escapeJsonLd } from '../lib/ssr-head.ts';
+import {
+  AI_TRAINING_BOOKED_BANNER,
+  AI_TRAINING_CUSTOM_FIT,
+  AI_TRAINING_FAQS,
+  AI_TRAINING_OFFERS,
+  AI_TRAINING_PAGE,
+  AI_TRAINING_PHOTOS,
+  AI_TRAINING_STRIPE_URL,
+  AI_TRAINING_TRAINER_PHOTO,
+  AI_TRAINING_WORKSHOPS,
+  buildAiTrainingSchemas,
+  isAiTrainingBookedSearch,
+} from './ai-training.ts';
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -98,6 +111,133 @@ const tests: Array<[string, () => void]> = [
     assert(llms.includes('$500 setup'), 'receptionist setup missing');
     assert(llms.includes('$299'), 'receptionist monthly missing');
     assert(llms.includes('From $1,500'), 'workflow price missing');
+    assert(llms.includes('https://foundforai.com/ai-training'), 'ai training URL missing from llms.txt');
+  }],
+  ['ai training page is prerendered, priced, and free of banned copy', () => {
+    assert(routes.includes("path: '/ai-training', prerender: true, sitemap: true"), 'ai training route missing');
+    const page = readFileSync(new URL('../pages/AiTraining.tsx', import.meta.url), 'utf8');
+    const data = readFileSync(new URL('./ai-training.ts', import.meta.url), 'utf8');
+    const footer = readFileSync(new URL('../components/Footer.tsx', import.meta.url), 'utf8');
+    const app = readFileSync(new URL('../App.tsx', import.meta.url), 'utf8');
+    const blob = `${page}\n${data}`;
+    assert(app.includes('path="/ai-training"'), 'app route missing');
+    assert(footer.includes('href="/ai-training"'), 'footer link missing');
+    assert(page.includes("We'll train your staff to use AI."), 'headline missing');
+    assert(page.includes('href={AI_TRAINING_BOOK_HREF}') || page.includes('href="/book-call"'), 'book a call href missing');
+    assert(data.includes("AI_TRAINING_BOOK_HREF = '/book-call'"), 'booking route changed');
+    assert(data.includes("AI_TRAINING_BOOK_LABEL = 'Book a call'"), 'book a call label missing');
+    assert(AI_TRAINING_STRIPE_URL === 'https://buy.stripe.com/bJeaER5KgdLfchi0WZ3Nm0k', 'stripe url changed');
+    assert(page.includes('href={AI_TRAINING_STRIPE_URL}'), 'buy now href missing');
+    assert(page.includes('AI_TRAINING_BUY_LABEL'), 'buy now label missing');
+    assert(data.includes("AI_TRAINING_BUY_LABEL = 'Buy now'"), 'buy now copy missing');
+    assert(page.includes('target="_blank"'), 'buy now new tab missing');
+    assert(page.includes('rel="noopener noreferrer"'), 'buy now rel missing');
+    assert(!page.includes('buy.stripe.com/bJeaER5KgdLfchi0WZ3Nm0k?'), 'stripe tracking params');
+    assert(page.includes('href={AI_TRAINING_CONTACT_HREF}') || data.includes("AI_TRAINING_CONTACT_HREF = '/contact'"), 'contact route missing');
+    assert(data.includes("AI_TRAINING_CONTACT_HREF = '/contact'"), 'contact href changed');
+    assert(
+      AI_TRAINING_BOOKED_BANNER ===
+        "Thanks! Your session is booked. We'll email you within one business day to schedule your time.",
+      'banner copy changed',
+    );
+    assert(page.includes('role="status"'), 'status role missing');
+    assert(page.includes('AI_TRAINING_BOOKED_BANNER'), 'banner copy not rendered from shared constant');
+    assert(page.includes('useEffect'), 'banner must read the query param after mount');
+    assert(isAiTrainingBookedSearch('?booked=1'), 'booked=1 should show banner');
+    assert(isAiTrainingBookedSearch('booked=1'), 'booked=1 without question mark');
+    assert(!isAiTrainingBookedSearch(''), 'banner must stay hidden without the param');
+    assert(!isAiTrainingBookedSearch('?booked=0'), 'booked=0 must not show banner');
+    assert(!isAiTrainingBookedSearch('?foo=1'), 'unrelated query must not show banner');
+    assert(data.includes('Starting at $200 per 90-minute session.'), 'coaching price missing');
+    assert(data.includes('Starting at $1,500 for a small team, priced by team size.'), 'workshop price missing');
+    assert(data.includes("priceLabel: 'Contact us'"), 'brokerage price missing');
+    assert(data.includes(AI_TRAINING_CUSTOM_FIT), 'custom fit line missing');
+    assert(data.includes('may be able to'), 'custom fit hedge missing');
+    assert(!/https?:\/\/[^\s'"]*custom.?fit/i.test(data), 'unverified custom fit url');
+    for (const workshop of AI_TRAINING_WORKSHOPS) {
+      assert(data.includes(workshop.href), `workshop href missing: ${workshop.href}`);
+      assert(data.includes(workshop.title), `workshop title missing: ${workshop.title}`);
+    }
+    assert(AI_TRAINING_FAQS.length === 4, 'faq count');
+    assert(AI_TRAINING_OFFERS.length === 3, 'offer count');
+    assert(AI_TRAINING_PHOTOS.length === 3, 'workshop photo count');
+    assert(AI_TRAINING_PHOTOS[0].src === '/events/june-2026-workshop-1.jpg', 'photo 1 path');
+    assert(AI_TRAINING_PHOTOS[1].src === '/events/june-2026-workshop-2.jpg', 'photo 2 path');
+    assert(AI_TRAINING_PHOTOS[2].src === '/events/june-2026-workshop-3.jpg', 'photo 3 path');
+    assert(AI_TRAINING_PHOTOS[0].width === 1600 && AI_TRAINING_PHOTOS[0].height === 1200, 'photo 1 size');
+    assert(AI_TRAINING_PHOTOS[2].width === 1200 && AI_TRAINING_PHOTOS[2].height === 1600, 'photo 3 size');
+    assert(AI_TRAINING_TRAINER_PHOTO.src === '/events/dustin-crump.jpg', 'trainer photo path');
+    for (const photo of AI_TRAINING_PHOTOS) {
+      assert(photo.alt.trim().length > 0, 'photo alt');
+      assert(!photo.alt.includes('\u2014') && !photo.alt.includes('\u2013'), 'dash in photo alt');
+      assert(!/dustin|brian/i.test(photo.alt), 'named person in workshop photo alt');
+    }
+    assert(AI_TRAINING_TRAINER_PHOTO.alt.includes('Dustin Crump'), 'trainer alt');
+    assert(page.includes('AI_TRAINING_PHOTOS'), 'page renders workshop photos');
+    assert(!page.includes('ai-training-photo-slot'), 'placeholder slot still on page');
+    assert(!data.includes('src: null'), 'placeholder src still in data');
+    assert(!blob.includes('\u2014') && !blob.includes('\u2013'), 'dash in ai training copy');
+    assert(!/openworks/i.test(blob), 'OpenWorks mentioned');
+    assert(!/openai/i.test(blob), 'OpenAI mentioned');
+    assert(!/fripse/i.test(blob), 'Fripse mentioned');
+    assert(!/partnership/i.test(blob), 'partnership mentioned');
+    assert(!/tesla/i.test(blob), 'past employer mentioned');
+    assert(!/tel:|\(\d{3}\)|\d{3}[-.]\d{3}[-.]\d{4}/.test(blob), 'phone number');
+    const schemas = buildAiTrainingSchemas();
+    const json = JSON.stringify(schemas);
+    assert(!json.includes('\u2014') && !json.includes('\u2013'), 'dash in ai training schema');
+    const types = schemas.map((node) => (node as { '@type': string })['@type']);
+    assert(types.includes('BreadcrumbList'), 'breadcrumb');
+    assert(types.includes('FAQPage'), 'faq schema');
+    assert(types.includes('Service'), 'service schema');
+    const crumbs = schemas.find((node) => (node as { '@type': string })['@type'] === 'BreadcrumbList') as {
+      itemListElement: Array<{ name: string; item: string }>;
+    };
+    assert(crumbs.itemListElement.length === 2, 'breadcrumb depth');
+    assert(crumbs.itemListElement[0].name === 'Home', 'home crumb');
+    assert(crumbs.itemListElement[1].name === 'AI Training', 'training crumb');
+    assert(crumbs.itemListElement[1].item === AI_TRAINING_PAGE, 'training crumb url');
+    const faq = schemas.find((node) => (node as { '@type': string })['@type'] === 'FAQPage') as {
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    assert(faq.mainEntity.length === AI_TRAINING_FAQS.length, 'faq schema count');
+    AI_TRAINING_FAQS.forEach((item, index) => {
+      assert(faq.mainEntity[index].name === item.q, `faq question ${index}`);
+      assert(faq.mainEntity[index].acceptedAnswer.text === item.a, `faq answer ${index}`);
+      assert(page.includes('AI_TRAINING_FAQS'), 'page does not render shared faqs');
+    });
+    const service = schemas.find((node) => (node as { '@type': string })['@type'] === 'Service') as {
+      serviceType: string;
+      provider: { '@id': string };
+      areaServed: Array<{ '@type': string; name: string; sameAs: string[] }>;
+      offers: Array<{
+        name: string;
+        url?: string;
+        description?: string;
+        priceSpecification?: { minPrice?: number; priceCurrency?: string; unitText?: string };
+        price?: string;
+      }>;
+    };
+    assert(service.serviceType === 'AI training', 'serviceType');
+    assert(service.provider['@id'] === 'https://foundforai.com/#org', 'provider');
+    assert(service.areaServed.length === 2, 'areaServed count');
+    assert(service.areaServed[0].name === 'Salt Lake City', 'slc name');
+    assert(service.areaServed[0]['@type'] === 'City', 'slc type');
+    assert(service.areaServed[0].sameAs.includes('https://www.wikidata.org/wiki/Q23337'), 'slc wikidata');
+    assert(service.areaServed[0].sameAs.includes('https://en.wikipedia.org/wiki/Salt_Lake_City'), 'slc wikipedia');
+    assert(service.areaServed[1].name === 'Utah', 'utah name');
+    assert(service.areaServed[1]['@type'] === 'State', 'utah type');
+    assert(service.areaServed[1].sameAs.includes('https://www.wikidata.org/wiki/Q829'), 'utah wikidata');
+    assert(service.areaServed[1].sameAs.includes('https://en.wikipedia.org/wiki/Utah'), 'utah wikipedia');
+    assert(service.offers.length === 3, 'three offers');
+    assert(service.offers[0].url === AI_TRAINING_STRIPE_URL, 'coaching offer url');
+    assert(service.offers[0].priceSpecification?.minPrice === 200, 'coaching minPrice');
+    assert(service.offers[0].priceSpecification?.priceCurrency === 'USD', 'coaching currency');
+    assert(service.offers[0].priceSpecification?.unitText === '90-minute session', 'coaching unit');
+    assert(service.offers[1].priceSpecification?.minPrice === 1500, 'workshop minPrice');
+    assert(service.offers[1].priceSpecification?.priceCurrency === 'USD', 'workshop currency');
+    assert(!('price' in service.offers[2]) && !service.offers[2].priceSpecification, 'brokerage must not have a price');
+    assert(/contact us/i.test(service.offers[2].description || ''), 'brokerage contact us');
   }],
 ];
 

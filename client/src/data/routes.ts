@@ -28,6 +28,7 @@ const STATIC_ROUTES: RouteEntry[] = [
   { path: '/', prerender: true, sitemap: true, priority: 1.0, changefreq: 'weekly', lastmod: '2026-12-31' },
   { path: '/ai-actions', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-11' },
   { path: '/ai-receptionist', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-26' },
+  { path: '/ai-training', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-31' },
   { path: '/dental', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: REVAMP_LASTMOD },
   { path: '/visibility', prerender: true, sitemap: true, priority: 0.9, changefreq: 'monthly', lastmod: REVAMP_LASTMOD },
   { path: '/case-studies', prerender: true, sitemap: true, priority: 0.7, changefreq: 'monthly', lastmod: '2026-12-11' },
